@@ -4,7 +4,6 @@ package view;
 import control.Cliente;
 import tablemodel.ClienteTM;
 import java.awt.Color;
-import java.awt.event.KeyEvent;
 import javax.swing.JOptionPane;
 import dao.ClienteDAO;
 import db.DataAccessException;
@@ -806,7 +805,7 @@ public final class ClienteView extends javax.swing.JFrame {
             return;
         }
         Cliente c = lerFormulario();
-        c.id = Modelo.getFuncionario(linha).id;
+        c.id = Modelo.getCliente(linha).id;
         try {
             if (!validar(c)) {
                 return;
@@ -854,7 +853,7 @@ public final class ClienteView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluir(Modelo.getFuncionario(linha).id);
+            dao.excluir(Modelo.getCliente(linha).id);
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -917,7 +916,7 @@ public final class ClienteView extends javax.swing.JFrame {
         int aux = jTabela.getSelectedRow();
         if (aux >= 0 && aux < Modelo.getRowCount()) {
 
-            Cliente D = Modelo.getFuncionario(aux);
+            Cliente D = Modelo.getCliente(aux);
 
 
             jNome.setText(D.nome);
