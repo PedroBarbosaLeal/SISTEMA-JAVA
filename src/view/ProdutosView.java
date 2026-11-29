@@ -630,7 +630,7 @@ public class ProdutosView extends javax.swing.JFrame {
         int linha = jTabela.getSelectedRow();
         if (sen == JOptionPane.YES_OPTION && linha >= 0) {
             try {
-                dao.excluir(Modelo.getFuncionario(linha).id);
+                dao.excluir(Modelo.getProduto(linha).id);
                 jExcluir.setEnabled(false);
                 jCLinha.setEnabled(false);
                 jEdit.setEnabled(false);
@@ -646,7 +646,7 @@ public class ProdutosView extends javax.swing.JFrame {
 
     private void jEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jEditActionPerformed
         int aux = jTabela.getSelectedRow();
-        jValorCompra.setText(Modelo.getFuncionario(aux).valor_da_compra);
+        jValorCompra.setText(Modelo.getProduto(aux).valor_da_compra);
         if(BackGround == Color.ORANGE){
             jTabela.setSelectionBackground(BackGround);
         }else if(BackGround == Color.CYAN){
@@ -1026,7 +1026,7 @@ public class ProdutosView extends javax.swing.JFrame {
                     "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        p.id = Modelo.getFuncionario(linha).id;
+        p.id = Modelo.getProduto(linha).id;
         try {
             dao.atualizar(p);
         } catch (DataAccessException e) {
@@ -1050,7 +1050,7 @@ public class ProdutosView extends javax.swing.JFrame {
             int aux = jTabela.getSelectedRow();
             if (aux >= 0 && aux < Modelo.getRowCount()) {
                 
-                Produto D = Modelo.getFuncionario(aux);
+                Produto D = Modelo.getProduto(aux);
 
                 jNome.setText(D.nome);
                 jCodigoProduto.setText(D.codigo_produto);

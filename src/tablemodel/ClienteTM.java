@@ -26,7 +26,7 @@ public class ClienteTM extends GenericTM<Cliente> {
     }
 
 
-    public Cliente getFuncionario(int indice) {
+    public Cliente getCliente (int indice) {
         return getLinha(indice);
     }
 }

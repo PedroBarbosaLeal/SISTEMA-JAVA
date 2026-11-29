@@ -26,7 +26,7 @@ public class ProdutoTM extends GenericTM<Produto> {
     }
 
 
-    public Produto getFuncionario(int indice) {
+    public Produto getProduto (int indice) {
         return getLinha(indice);
     }
 }
