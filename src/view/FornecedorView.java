@@ -498,104 +498,23 @@ public class FornecedorView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
 
+    // Liga e desliga os componentes da tela conforme o modo atual.
     public void ManipulaInterfaceDep() {
-        switch (modoDep) {
-
-
-            case "Novo":
-                jbCadastrar.setEnabled(true);
-                jbLimpar.setEnabled(true);
-                jCLinha.setEnabled(false);
-                jNome.setEnabled(true);
-                jCnpj.setEnabled(true);
-                jFone.setEnabled(true);
-                jNumero.setEnabled(true);
-                jCidade.setEnabled(true);
-                jCelular.setEnabled(true);
-                jEmail.setEnabled(true);
-                jCep.setEnabled(true);
-                jEstado.setEnabled(true);
-                jBairro.setEnabled(true);
-                jDescricao.setEnabled(true);
-                jbNovo.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-                jRua.setEnabled(true);
-                break;
-
-
-            case "Editar":
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(true);
-                jNome.setEnabled(true);
-                jCnpj.setEnabled(true);
-                jFone.setEnabled(true);
-                jNumero.setEnabled(true);
-                jCidade.setEnabled(true);
-                jCelular.setEnabled(true);
-                jEmail.setEnabled(true);
-                jCep.setEnabled(true);
-                jEstado.setEnabled(true);
-                jBairro.setEnabled(true);
-                jDescricao.setEnabled(true);
-                jEdit.setEnabled(false);
-                jbNovo.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(true);
-                jRua.setEnabled(true);
-                break;
-
-
-            case "Excluir":
-                jbNovo.setEnabled(true);
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jNome.setEnabled(false);
-                jCnpj.setEnabled(false);
-                jFone.setEnabled(false);
-                jNumero.setEnabled(false);
-                jCidade.setEnabled(false);
-                jCelular.setEnabled(false);
-                jEmail.setEnabled(false);
-                jCep.setEnabled(false);
-                jEstado.setEnabled(false);
-                jBairro.setEnabled(false);
-                jDescricao.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-                jRua.setEnabled(false);
-                break;
-
-
-            case "Selecao":
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jbNovo.setEnabled(true);
-                jNome.setEnabled(false);
-                jCnpj.setEnabled(false);
-                jFone.setEnabled(false);
-                jNumero.setEnabled(false);
-                jCidade.setEnabled(false);
-                jCelular.setEnabled(false);
-                jEmail.setEnabled(false);
-                jCep.setEnabled(false);
-                jEstado.setEnabled(false);
-                jBairro.setEnabled(false);
-                jDescricao.setEnabled(false);
-                jExcluir.setEnabled(true);
-                jSalvar.setEnabled(false);
-                jCLinha.setEnabled(true);
-                jEdit.setEnabled(true);
-                jRua.setEnabled(false);
-                break;
-            default:
-                JOptionPane.showMessageDialog(null, "Modo inválido");
+        if (!Telas.MODOS.contains(modoDep)) {
+            JOptionPane.showMessageDialog(null, "Modo inválido");
+            return;
         }
+        boolean novo = modoDep.equals("Novo");
+        boolean editar = modoDep.equals("Editar");
+        boolean selecao = modoDep.equals("Selecao");
+        Telas.habilitar(novo || editar, jNome, jCnpj, jFone, jNumero, jCidade, jCelular, jEmail, jCep,
+                jEstado, jBairro, jDescricao, jRua, jbLimpar);
+        Telas.habilitar(selecao, jCLinha, jEdit, jExcluir);
+        Telas.habilitar(novo, jbCadastrar);
+        Telas.habilitar(editar, jSalvar);
+        Telas.habilitar(!novo && !editar, jbNovo);
     }
+
     private void jCnpjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCnpjActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jCnpjActionPerformed
@@ -845,44 +764,6 @@ public class FornecedorView extends javax.swing.JFrame {
     private void jTabelaMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabelaMouseReleased
         eventTable();
     }//GEN-LAST:event_jTabelaMouseReleased
-
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(FornecedorView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(FornecedorView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(FornecedorView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(FornecedorView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new FornecedorView().setVisible(true);
-            }
-        });
-    }
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField jBairro;

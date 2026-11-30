@@ -573,112 +573,23 @@ public final class ClienteView extends javax.swing.JFrame {
     }//GEN-LAST:event_jNomeActionPerformed
 
 
+    // Liga e desliga os componentes da tela conforme o modo atual.
     public void ManipulaInterfaceDep() {
-        switch (modoDep) {
-
-
-            case "Novo":
-                jbCadastrar.setEnabled(true);
-                jbLimpar.setEnabled(true);
-                jCLinha.setEnabled(false);
-                jNome.setEnabled(true);
-                jCpf.setEnabled(true);
-                jFone.setEnabled(true);
-                jIdade.setEnabled(true);
-                jCidade.setEnabled(true);
-                jCelular.setEnabled(true);
-                jEmail.setEnabled(true);
-                jCep.setEnabled(true);
-                jEstado.setEnabled(true);
-                jBairro.setEnabled(true);
-                jNumero.setEnabled(true);
-                jrMasculino.setEnabled(true);
-                jrFeminino.setEnabled(true);
-                jbNovo.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-                jRua.setEnabled(true);
-                break;
-
-
-            case "Editar":
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(true);
-                jNome.setEnabled(true);
-                jCpf.setEnabled(true);
-                jFone.setEnabled(true);
-                jIdade.setEnabled(true);
-                jCidade.setEnabled(true);
-                jCelular.setEnabled(true);
-                jEmail.setEnabled(true);
-                jCep.setEnabled(true);
-                jEstado.setEnabled(true);
-                jBairro.setEnabled(true);
-                jNumero.setEnabled(true);
-                jrMasculino.setEnabled(true);
-                jrFeminino.setEnabled(true);
-                jEdit.setEnabled(false);
-                jbNovo.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(true);
-                jRua.setEnabled(true);
-                break;
-
-
-            case "Excluir":
-                jbNovo.setEnabled(true);
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jNome.setEnabled(false);
-                jCpf.setEnabled(false);
-                jFone.setEnabled(false);
-                jIdade.setEnabled(false);
-                jCidade.setEnabled(false);
-                jCelular.setEnabled(false);
-                jEmail.setEnabled(false);
-                jCep.setEnabled(false);
-                jEstado.setEnabled(false);
-                jBairro.setEnabled(false);
-                jNumero.setEnabled(false);
-                jrMasculino.setEnabled(false);
-                jrFeminino.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-                jRua.setEnabled(false);
-                break;
-
-
-            case "Selecao":
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jbNovo.setEnabled(true);
-                jNome.setEnabled(false);
-                jCpf.setEnabled(false);
-                jFone.setEnabled(false);
-                jIdade.setEnabled(false);
-                jCidade.setEnabled(false);
-                jCelular.setEnabled(false);
-                jEmail.setEnabled(false);
-                jCep.setEnabled(false);
-                jEstado.setEnabled(false);
-                jBairro.setEnabled(false);
-                jNumero.setEnabled(false);
-                jrMasculino.setEnabled(false);
-                jrFeminino.setEnabled(false);
-                jExcluir.setEnabled(true);
-                jSalvar.setEnabled(false);
-                jCLinha.setEnabled(true);
-                jEdit.setEnabled(true);
-                jRua.setEnabled(false);
-                break;
-            default:
-                JOptionPane.showMessageDialog(null, "Modo inválido");
+        if (!Telas.MODOS.contains(modoDep)) {
+            JOptionPane.showMessageDialog(null, "Modo inválido");
+            return;
         }
+        boolean novo = modoDep.equals("Novo");
+        boolean editar = modoDep.equals("Editar");
+        boolean selecao = modoDep.equals("Selecao");
+        Telas.habilitar(novo || editar, jNome, jCpf, jFone, jIdade, jCidade, jCelular, jEmail, jCep,
+                jEstado, jBairro, jNumero, jRua, jrMasculino, jrFeminino, jbLimpar);
+        Telas.habilitar(selecao, jCLinha, jEdit, jExcluir);
+        Telas.habilitar(novo, jbCadastrar);
+        Telas.habilitar(editar, jSalvar);
+        Telas.habilitar(!novo && !editar, jbNovo);
     }
+
     private void jbCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCadastrarActionPerformed
         Cliente c = lerFormulario();
         try {
@@ -944,49 +855,6 @@ public final class ClienteView extends javax.swing.JFrame {
 
 
     }
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ClienteView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ClienteView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ClienteView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ClienteView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new ClienteView().setVisible(true);
-            }
-        });
-    }
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup grupo_sexo;
