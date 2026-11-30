@@ -200,33 +200,18 @@ public class FuncionarioView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCpf.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCpfActionPerformed(evt);
-            }
-        });
 
         try {
             jFone.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("(##) ####-####")));
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jFone.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFoneActionPerformed(evt);
-            }
-        });
 
         try {
             jCelular.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("(##) 9####-####")));
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCelular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCelularActionPerformed(evt);
-            }
-        });
 
         jLabel7.setText("CELULAR");
 
@@ -235,11 +220,6 @@ public class FuncionarioView extends javax.swing.JFrame {
         jLabel9.setText("E-MAIL");
 
         jNome.setToolTipText("");
-        jNome.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNomeActionPerformed(evt);
-            }
-        });
 
         jLabel1.setBackground(new java.awt.Color(0, 204, 255));
         jLabel1.setFont(new java.awt.Font("Quartz", 0, 48)); // NOI18N
@@ -257,23 +237,8 @@ public class FuncionarioView extends javax.swing.JFrame {
         jLabel10.setText("DATA DE ENTRADA");
         jLabel10.setToolTipText("");
 
-        jIdade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jIdadeActionPerformed(evt);
-            }
-        });
 
-        jNumero.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNumeroActionPerformed(evt);
-            }
-        });
 
-        jFuncao.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFuncaoActionPerformed(evt);
-            }
-        });
 
         jLabel11.setText("NÚMERO");
 
@@ -287,11 +252,6 @@ public class FuncionarioView extends javax.swing.JFrame {
         jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/funcionario.png"))); // NOI18N
 
         jcData.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter()));
-        jcData.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcDataActionPerformed(evt);
-            }
-        });
 
         jTabela.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -579,21 +539,9 @@ public class FuncionarioView extends javax.swing.JFrame {
         ManipulaInterfaceDep();
     }//GEN-LAST:event_jEditActionPerformed
 
-    private void jCpfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCpfActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCpfActionPerformed
 
-    private void jFoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFoneActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jFoneActionPerformed
 
-    private void jCelularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCelularActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCelularActionPerformed
 
-    private void jNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNomeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNomeActionPerformed
 
     public Funcionario lerFormulario() {
         Funcionario f = new Funcionario();
@@ -636,21 +584,9 @@ public class FuncionarioView extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(null, e.getMessage(), "Erro no banco de dados", JOptionPane.ERROR_MESSAGE);
     }
 
-    private void jIdadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jIdadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jIdadeActionPerformed
 
-    private void jNumeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNumeroActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNumeroActionPerformed
 
-    private void jFuncaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFuncaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jFuncaoActionPerformed
 
-    private void jcDataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcDataActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jcDataActionPerformed
 
     private void jBcadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBcadastrarActionPerformed
         Funcionario f = lerFormulario();

@@ -175,11 +175,6 @@ public class ProdutosView extends javax.swing.JFrame {
             }
         });
 
-        jQuantidade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jQuantidadeActionPerformed(evt);
-            }
-        });
 
         jLabel14.setText("Quantidade");
 
@@ -223,17 +218,7 @@ public class ProdutosView extends javax.swing.JFrame {
 
         jPanel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-        jCodigoProduto.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCodigoProdutoActionPerformed(evt);
-            }
-        });
 
-        jDescricao.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jDescricaoActionPerformed(evt);
-            }
-        });
 
         jLabel1.setText("NOME DO PRODUTO");
 
@@ -308,31 +293,16 @@ public class ProdutosView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jData.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jDataActionPerformed(evt);
-            }
-        });
 
         jLabel5.setText("FORNECEDOR");
 
         jLabel4.setText("VALOR DA VENDA");
 
-        jValorVenda.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jValorVendaActionPerformed(evt);
-            }
-        });
 
         jLabel10.setText("CATEGORIA");
 
         jLabel13.setText("PRATELEIRA");
 
-        jPrateleira.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jPrateleiraActionPerformed(evt);
-            }
-        });
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -506,11 +476,6 @@ public class ProdutosView extends javax.swing.JFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         escolha.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nome", "Marca", "Categoria", "Fornecedor", "Prateleira", "Descricao" }));
-        escolha.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                escolhaActionPerformed(evt);
-            }
-        });
 
         jPesquisar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/zoom.png"))); // NOI18N
         jPesquisar.setText("Pesquisar");
@@ -737,9 +702,6 @@ public class ProdutosView extends javax.swing.JFrame {
         LoadTable();
     }//GEN-LAST:event_jLoadActionPerformed
 
-    private void jQuantidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jQuantidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jQuantidadeActionPerformed
 
     private void jTabelaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTabelaKeyReleased
         eventTable();
@@ -749,9 +711,6 @@ public class ProdutosView extends javax.swing.JFrame {
         eventTable();
     }//GEN-LAST:event_jTabelaMouseReleased
 
-    private void escolhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_escolhaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_escolhaActionPerformed
 
     private void menosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menosActionPerformed
         ajustarQuantidade(-1);
@@ -761,25 +720,10 @@ public class ProdutosView extends javax.swing.JFrame {
         ajustarQuantidade(1);
     }//GEN-LAST:event_maisActionPerformed
 
-    private void jPrateleiraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPrateleiraActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jPrateleiraActionPerformed
 
-    private void jValorVendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jValorVendaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jValorVendaActionPerformed
 
-    private void jDataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDataActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jDataActionPerformed
 
-    private void jDescricaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDescricaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jDescricaoActionPerformed
 
-    private void jCodigoProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCodigoProdutoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCodigoProdutoActionPerformed
 
     public Produto lerFormulario() {
         Produto p = new Produto();

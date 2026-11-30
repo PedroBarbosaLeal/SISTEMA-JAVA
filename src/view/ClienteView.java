@@ -167,11 +167,6 @@ public final class ClienteView extends javax.swing.JFrame {
 
 
         jNome.setToolTipText("");
-        jNome.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNomeActionPerformed(evt);
-            }
-        });
 
 
         jLabel1.setBackground(new java.awt.Color(0, 204, 255));
@@ -189,18 +184,8 @@ public final class ClienteView extends javax.swing.JFrame {
         });
 
 
-        jIdade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jIdadeActionPerformed(evt);
-            }
-        });
 
 
-        jCidade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCidadeActionPerformed(evt);
-            }
-        });
 
 
         jLabel2.setText("NOME");
@@ -241,11 +226,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCpf.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCpfActionPerformed(evt);
-            }
-        });
 
 
         try {
@@ -253,11 +233,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jFone.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFoneActionPerformed(evt);
-            }
-        });
 
 
         try {
@@ -265,11 +240,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCelular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCelularActionPerformed(evt);
-            }
-        });
 
 
         jLabel7.setText("CELULAR");
@@ -286,11 +256,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCep.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCepActionPerformed(evt);
-            }
-        });
 
 
         jTabela.setModel(new javax.swing.table.DefaultTableModel(
@@ -347,11 +312,6 @@ public final class ClienteView extends javax.swing.JFrame {
         jLabel10.setToolTipText("");
 
 
-        jNumero.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNumeroActionPerformed(evt);
-            }
-        });
 
 
         jLabel11.setText("NÚMERO");
@@ -566,9 +526,6 @@ public final class ClienteView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
 
-    private void jNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNomeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNomeActionPerformed
 
 
     // Liga e desliga os componentes da tela conforme o modo atual.
@@ -650,14 +607,8 @@ public final class ClienteView extends javax.swing.JFrame {
         return c;
     }
 
-    private void jIdadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jIdadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jIdadeActionPerformed
 
 
-    private void jCidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCidadeActionPerformed
 
 
     private void jbLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbLimparActionPerformed
@@ -665,29 +616,14 @@ public final class ClienteView extends javax.swing.JFrame {
     }//GEN-LAST:event_jbLimparActionPerformed
 
 
-    private void jCpfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCpfActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCpfActionPerformed
 
 
-    private void jFoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFoneActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jFoneActionPerformed
 
 
-    private void jCelularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCelularActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCelularActionPerformed
 
 
-    private void jCepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCepActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCepActionPerformed
 
 
-    private void jNumeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNumeroActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNumeroActionPerformed
 
 
     private void jbNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbNovoActionPerformed

@@ -128,11 +128,6 @@ public class FornecedorView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCnpj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCnpjActionPerformed(evt);
-            }
-        });
 
 
         jLabel13.setText("RUA");
@@ -143,11 +138,6 @@ public class FornecedorView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jFone.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFoneActionPerformed(evt);
-            }
-        });
 
 
         try {
@@ -155,11 +145,6 @@ public class FornecedorView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCelular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCelularActionPerformed(evt);
-            }
-        });
 
 
         jLabel7.setText("CELULAR");
@@ -176,19 +161,9 @@ public class FornecedorView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCep.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCepActionPerformed(evt);
-            }
-        });
 
 
         jNome.setToolTipText("");
-        jNome.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNomeActionPerformed(evt);
-            }
-        });
 
 
         jLabel1.setBackground(new java.awt.Color(0, 204, 255));
@@ -200,29 +175,14 @@ public class FornecedorView extends javax.swing.JFrame {
         jBairro.setToolTipText("");
 
 
-        jNumero.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNumeroActionPerformed(evt);
-            }
-        });
 
 
         jLabel10.setText("BAIRRO");
         jLabel10.setToolTipText("");
 
 
-        jDescricao.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jDescricaoActionPerformed(evt);
-            }
-        });
 
 
-        jCidade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCidadeActionPerformed(evt);
-            }
-        });
 
 
         jLabel11.setText("DESCRIÇÃO");
@@ -515,44 +475,20 @@ public class FornecedorView extends javax.swing.JFrame {
         Telas.habilitar(!novo && !editar, jbNovo);
     }
 
-    private void jCnpjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCnpjActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCnpjActionPerformed
 
 
-    private void jFoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFoneActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jFoneActionPerformed
 
 
-    private void jCelularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCelularActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCelularActionPerformed
 
 
-    private void jCepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCepActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCepActionPerformed
 
 
-    private void jNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNomeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNomeActionPerformed
 
 
-    private void jNumeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNumeroActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNumeroActionPerformed
 
 
-    private void jDescricaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDescricaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jDescricaoActionPerformed
 
 
-    private void jCidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCidadeActionPerformed
 
 
     private void jbNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbNovoActionPerformed

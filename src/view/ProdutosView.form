@@ -230,9 +230,6 @@
           </Events>
         </Component>
         <Component class="javax.swing.JTextField" name="jQuantidade">
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jQuantidadeActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel14">
           <Properties>
@@ -340,18 +337,12 @@
             <Component class="javax.swing.JTextField" name="jNome">
             </Component>
             <Component class="javax.swing.JTextField" name="jCodigoProduto">
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jCodigoProdutoActionPerformed"/>
-              </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="jValorCompra">
             </Component>
             <Component class="javax.swing.JTextField" name="jMarca">
             </Component>
             <Component class="javax.swing.JTextField" name="jDescricao">
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jDescricaoActionPerformed"/>
-              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel1">
               <Properties>
@@ -465,9 +456,6 @@
                   <Format format="##/##/####" subtype="-1" type="5"/>
                 </Property>
               </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jDataActionPerformed"/>
-              </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="jcFornecedor">
             </Component>
@@ -482,9 +470,6 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="jValorVenda">
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jValorVendaActionPerformed"/>
-              </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="jCategoria">
             </Component>
@@ -499,9 +484,6 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="jPrateleira">
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jPrateleiraActionPerformed"/>
-              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -710,9 +692,6 @@
                   </StringArray>
                 </Property>
               </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="escolhaActionPerformed"/>
-              </Events>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
