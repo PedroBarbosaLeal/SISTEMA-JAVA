@@ -42,8 +42,8 @@ public class ProdutoDAO extends GenericDAO<Produto> {
 
     public void inserir(Produto p) {
         executar("INSERT INTO produtos (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                p.nome(), p.valor_da_compra(), p.marca(), p.valor_da_venda(), p.categoria(), p.descricao(),
-                p.fornecedor(), p.prateleira(), p.data_da_compra(), p.quant());
+                p.nome(), p.valorCompra(), p.marca(), p.valorVenda(), p.categoria(), p.descricao(),
+                p.fornecedor(), p.prateleira(), p.dataCompra(), p.quantidade());
     }
 
 
@@ -51,8 +51,8 @@ public class ProdutoDAO extends GenericDAO<Produto> {
         executar("UPDATE produtos SET nome = ?, valor_da_compra = ?, marca = ?, valor_da_venda = ?,"
                         + " categoria = ?, descricao = ?, fornecedor = ?, prateleira = ?, data_da_compra = ?,"
                         + " quantidade = ? WHERE id = ?",
-                p.nome(), p.valor_da_compra(), p.marca(), p.valor_da_venda(), p.categoria(), p.descricao(),
-                p.fornecedor(), p.prateleira(), p.data_da_compra(), p.quant(), p.id());
+                p.nome(), p.valorCompra(), p.marca(), p.valorVenda(), p.categoria(), p.descricao(),
+                p.fornecedor(), p.prateleira(), p.dataCompra(), p.quantidade(), p.id());
     }
 
 
@@ -73,16 +73,16 @@ public class ProdutoDAO extends GenericDAO<Produto> {
         for (Produto p : consultar("SELECT id, codigo_produto, " + COLUNAS + " FROM produtos ORDER BY nome ASC")) {
             txt.append("<< ").append(cont).append(" \n");
             txt.append("Nome: ").append(p.nome()).append("\n");
-            txt.append("Código: ").append(p.codigo_produto()).append("\n");
-            txt.append("Valor da compra: ").append(p.valor_da_compra()).append("\n");
+            txt.append("Código: ").append(p.codigoProduto()).append("\n");
+            txt.append("Valor da compra: ").append(p.valorCompra()).append("\n");
             txt.append("Marca: ").append(p.marca()).append("\n");
-            txt.append("Valor da venda: ").append(p.valor_da_venda()).append("\n");
+            txt.append("Valor da venda: ").append(p.valorVenda()).append("\n");
             txt.append("Categoria: ").append(p.categoria()).append("\n");
             txt.append("Descrição: ").append(p.descricao()).append("\n");
             txt.append("Fornecedor: ").append(p.fornecedor()).append("\n");
             txt.append("Prateleira: ").append(p.prateleira()).append("\n");
-            txt.append("Data da compra: ").append(p.data_da_compra()).append("\n");
-            txt.append("Quantidade: ").append(p.quant()).append("\n");
+            txt.append("Data da compra: ").append(p.dataCompra()).append("\n");
+            txt.append("Quantidade: ").append(p.quantidade()).append("\n");
             txt.append(">> \n \n \n");
             cont++;
         }

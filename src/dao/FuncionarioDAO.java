@@ -28,7 +28,7 @@ public class FuncionarioDAO extends GenericDAO<Funcionario> {
 
 	public void inserir(Funcionario f) {
 		executar("INSERT INTO funcionarios (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-				f.nome(), f.cpf(), f.email(), f.fone(), f.idade(), f.salario(), f.fonec(), f.numero(), f.data(),
+				f.nome(), f.cpf(), f.email(), f.fone(), f.idade(), f.salario(), f.celular(), f.numero(), f.data(),
 				f.departamento(), f.funcao(), f.observacao(), f.sexo());
 	}
 
@@ -37,7 +37,7 @@ public class FuncionarioDAO extends GenericDAO<Funcionario> {
 		executar("UPDATE funcionarios SET nome = ?, cpf = ?, email = ?, fixo = ?, idade = ?, salario = ?,"
 						+ " celular = ?, numero = ?, data1 = ?, departamento = ?, funcao = ?, observacao = ?,"
 						+ " sexo = ? WHERE id = ?",
-				f.nome(), f.cpf(), f.email(), f.fone(), f.idade(), f.salario(), f.fonec(), f.numero(), f.data(),
+				f.nome(), f.cpf(), f.email(), f.fone(), f.idade(), f.salario(), f.celular(), f.numero(), f.data(),
 				f.departamento(), f.funcao(), f.observacao(), f.sexo(), f.id());
 	}
 

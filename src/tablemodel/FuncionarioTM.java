@@ -21,7 +21,7 @@ public class FuncionarioTM extends GenericTM<Funcionario> {
     public FuncionarioTM(List<Funcionario> lista) {
         super(lista, COLUNAS, List.of(
                 Funcionario::nome, Funcionario::cpf, Funcionario::email, Funcionario::fone,
-                Funcionario::idade, Funcionario::salario, Funcionario::fonec, Funcionario::numero,
+                Funcionario::idade, Funcionario::salario, Funcionario::celular, Funcionario::numero,
                 Funcionario::data, Funcionario::departamento, Funcionario::funcao,
                 Funcionario::observacao, Funcionario::sexo));
     }

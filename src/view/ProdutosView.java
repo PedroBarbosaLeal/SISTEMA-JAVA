@@ -1,72 +1,50 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package view;
 
+import control.Produto;
+import db.DataAccessException;
 import java.awt.Color;
 import javax.swing.JOptionPane;
-import control.Produto;
-import tablemodel.ProdutoTM;
-import db.DataAccessException;
 import service.ProdutoService;
 import service.ValidacaoException;
+import tablemodel.ProdutoTM;
+
 /**
  *
  * @author aluno
  */
 public class ProdutosView extends javax.swing.JFrame {
 
-                public boolean aux = true;
-                private ProdutoTM Modelo;
-                private final ProdutoService service = new ProdutoService();
-                private String campoPesquisa = "";
-                private String termoPesquisa = "";
-            //.........................................
-                
+    private final ProdutoService service = new ProdutoService();
+    private ProdutoTM modelo;
+    private final Color corSelecao;
+    private boolean pesquisando;
+    private String campoPesquisa = "";
+    private String termoPesquisa = "";
+
     public ProdutosView() {
         initComponents();
-        LoadTable();
+        corSelecao = jTabela.getSelectionBackground();
+        carregarTabela();
         setLocationRelativeTo(null);
-        
-        //Modo "Excluir" desativa a maioria dos botões
-            modoDep = "Excluir";
-            ManipulaInterfaceDep();
-            modoDep = "test";
-            ManipulaInterfaceDep();
-        //..........................................
+        mudarModo(Modo.INICIAL);
+        liberarPesquisaSeHouverProdutos();
     }
 
-    
-        public void LoadTable(){
-            try {
-                if (aux) {
-                    Modelo = new ProdutoTM(service.listar());
-                } else {
-                    Modelo = new ProdutoTM(service.pesquisar(campoPesquisa, termoPesquisa));
-                }
-            } catch (DataAccessException e) {
-                erroBanco(e);
-                Modelo = new ProdutoTM();
+    private void carregarTabela() {
+        try {
+            if (pesquisando) {
+                modelo = new ProdutoTM(service.pesquisar(campoPesquisa, termoPesquisa));
+            } else {
+                modelo = new ProdutoTM(service.listar());
             }
-        //Seta o conteúdo de modelo na tabela local
-            jTabela.setModel(Modelo);
-        //.........................................
-            
-        //Define as larguras de cada posição
-        jTabela.getColumnModel().getColumn(0).setPreferredWidth(200);
-        jTabela.getColumnModel().getColumn(1).setPreferredWidth(50);
-        jTabela.getColumnModel().getColumn(2).setPreferredWidth(30);
-        jTabela.getColumnModel().getColumn(3).setPreferredWidth(30);
-        jTabela.getColumnModel().getColumn(4).setPreferredWidth(30);
-        jTabela.getColumnModel().getColumn(5).setPreferredWidth(200);
-        jTabela.getColumnModel().getColumn(6).setPreferredWidth(40);
-        jTabela.getColumnModel().getColumn(7).setPreferredWidth(10);
-        jTabela.getColumnModel().getColumn(8).setPreferredWidth(5);
-        //..................................
+        } catch (DataAccessException e) {
+            Telas.erroBanco(this, e);
+            modelo = new ProdutoTM();
+        }
+        jTabela.setModel(modelo);
+        Telas.definirLarguras(jTabela, 200, 50, 30, 30, 30, 200, 40, 10, 5);
     }
-        
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -592,123 +570,113 @@ public class ProdutosView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jCLinhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCLinhaActionPerformed
-        int sen = JOptionPane.showConfirmDialog(null, "Deseja apagar essa linha?");
+        int resposta = JOptionPane.showConfirmDialog(this, "Deseja apagar essa linha?");
         int linha = jTabela.getSelectedRow();
-        if (sen == JOptionPane.YES_OPTION && linha >= 0) {
+        if (resposta == JOptionPane.YES_OPTION && linha >= 0) {
             try {
-                service.excluir(Modelo.getProduto(linha).id());
-                jExcluir.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jEdit.setEnabled(false);
-                Modelo.remove(linha);
+                service.excluir(modelo.getProduto(linha).id());
+                Telas.habilitar(false, jEdit, jExcluir, jCLinha);
+                modelo.remove(linha);
                 limpar();
             } catch (DataAccessException e) {
-                erroBanco(e);
+                Telas.erroBanco(this, e);
             }
         }
-        modoDep = "test";
-        ManipulaInterfaceDep();
+        liberarPesquisaSeHouverProdutos();
     }//GEN-LAST:event_jCLinhaActionPerformed
 
     private void jEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jEditActionPerformed
-        int aux = jTabela.getSelectedRow();
-        jValorCompra.setText(Modelo.getProduto(aux).valor_da_compra());
-        if(BackGround == Color.ORANGE){
-            jTabela.setSelectionBackground(BackGround);
-        }else if(BackGround == Color.CYAN){
-            BackGround = jTabela.getSelectionBackground();
-        }
-        modoDep = "Editar";
-        ManipulaInterfaceDep();
-        jTabela.setSelectionBackground(Color.ORANGE);
+        mudarModo(Modo.EDITAR);
+        jTabela.setSelectionBackground(Telas.COR_EDICAO);
     }//GEN-LAST:event_jEditActionPerformed
 
     private void jbLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbLimparActionPerformed
-            limpar();
+        limpar();
     }//GEN-LAST:event_jbLimparActionPerformed
 
     private void jbCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCadastrarActionPerformed
         try {
             service.cadastrar(lerFormulario(0));
         } catch (ValidacaoException e) {
-            avisar(e);
+            Telas.avisar(this, e);
             return;
         } catch (DataAccessException e) {
-            erroBanco(e);
+            Telas.erroBanco(this, e);
             return;
         }
-        modoDep = "Excluir";
-        ManipulaInterfaceDep();
-        aux = true;
-        LoadTable();
-        jLoad.setEnabled(true);
-        jPesquisar.setEnabled(true);
-        jPesquisa.setEnabled(true);
-        escolha.setEnabled(true);
+        mudarModo(Modo.INICIAL);
+        pesquisando = false;
+        carregarTabela();
+        Telas.habilitar(true, jLoad, jPesquisar, jPesquisa, escolha);
     }//GEN-LAST:event_jbCadastrarActionPerformed
 
     private void jbNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbNovoActionPerformed
         limpar();
-        modoDep = "Novo";
-        ManipulaInterfaceDep();
+        mudarModo(Modo.NOVO);
     }//GEN-LAST:event_jbNovoActionPerformed
 
     private void jExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jExcluirActionPerformed
-        int resposta = JOptionPane.showConfirmDialog(null,
-                "Isso apaga TODOS os produtos do banco. Deseja continuar?",
-                "Limpar tabela", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (resposta == JOptionPane.YES_OPTION) {
+        if (Telas.confirmarLimpeza(this, "produtos")) {
             try {
                 service.excluirTodos();
-                Modelo.limpar();
+                modelo.limpar();
                 limpar();
-                jEdit.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jCLinha.setEnabled(false);
+                Telas.habilitar(false, jEdit, jExcluir, jCLinha);
             } catch (DataAccessException e) {
-                erroBanco(e);
+                Telas.erroBanco(this, e);
             }
         }
-        modoDep = "test";
-        ManipulaInterfaceDep();
+        liberarPesquisaSeHouverProdutos();
     }//GEN-LAST:event_jExcluirActionPerformed
 
     private void jSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSalvarActionPerformed
-        salvar();
+        jTabela.setSelectionBackground(corSelecao);
+        int linha = jTabela.getSelectedRow();
+        if (linha < 0) {
+            return;
+        }
+        try {
+            service.atualizar(lerFormulario(modelo.getProduto(linha).id()));
+        } catch (ValidacaoException e) {
+            Telas.avisar(this, e);
+            return;
+        } catch (DataAccessException e) {
+            Telas.erroBanco(this, e);
+            return;
+        }
+        mudarModo(Modo.INICIAL);
+        carregarTabela();
+        limpar();
     }//GEN-LAST:event_jSalvarActionPerformed
 
     private void jTabelaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabelaMouseClicked
-       eventTable();
+        mostrarSelecionado();
     }//GEN-LAST:event_jTabelaMouseClicked
 
     private void jPesquisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPesquisarActionPerformed
-        jEdit.setEnabled(false);
-        jCLinha.setEnabled(false);
+        Telas.habilitar(false, jEdit, jCLinha);
         limpar();
         campoPesquisa = escolha.getSelectedItem().toString();
-        termoPesquisa = jPesquisa.getText().toUpperCase().trim().replace('Ç', 'C');
-        aux = false;
-        LoadTable();
+        termoPesquisa = normalizar(jPesquisa.getText());
+        pesquisando = true;
+        carregarTabela();
     }//GEN-LAST:event_jPesquisarActionPerformed
 
     private void jLoadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jLoadActionPerformed
-        jEdit.setEnabled(false);
-        jCLinha.setEnabled(false);
+        Telas.habilitar(false, jEdit, jCLinha);
         jPesquisa.setText("");
         limpar();
-        aux = true;
-        LoadTable();
+        pesquisando = false;
+        carregarTabela();
     }//GEN-LAST:event_jLoadActionPerformed
 
-
     private void jTabelaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTabelaKeyReleased
-        eventTable();
+        mostrarSelecionado();
     }//GEN-LAST:event_jTabelaKeyReleased
 
     private void jTabelaMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabelaMouseReleased
-        eventTable();
+        mostrarSelecionado();
     }//GEN-LAST:event_jTabelaMouseReleased
-
 
     private void menosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menosActionPerformed
         ajustarQuantidade(-1);
@@ -718,20 +686,11 @@ public class ProdutosView extends javax.swing.JFrame {
         ajustarQuantidade(1);
     }//GEN-LAST:event_maisActionPerformed
 
-
-
-
-
-
-    public Produto lerFormulario(int id) {
+    private Produto lerFormulario(int id) {
         return new Produto(id, null, normalizar(jNome.getText()), normalizar(jValorCompra.getText()),
                 normalizar(jMarca.getText()), normalizar(jValorVenda.getText()), normalizar(jCategoria.getText()),
                 normalizar(jDescricao.getText()), normalizar(jcFornecedor.getText()),
                 normalizar(jPrateleira.getText()), jData.getText(), normalizar(jQuantidade.getText()));
-    }
-
-    private void avisar(ValidacaoException e) {
-        JOptionPane.showMessageDialog(null, e.getMessage(), "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
     }
 
     private String normalizar(String texto) {
@@ -739,50 +698,27 @@ public class ProdutosView extends javax.swing.JFrame {
     }
 
     private void ajustarQuantidade(int delta) {
-        int quant;
+        int quantidade;
         try {
-            quant = Integer.parseInt(jQuantidade.getText().trim());
+            quantidade = Integer.parseInt(jQuantidade.getText().trim());
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "Informe a quantidade como número inteiro.",
+            JOptionPane.showMessageDialog(this, "Informe a quantidade como número inteiro.",
                     "Quantidade inválida", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        jQuantidade.setText(String.valueOf(quant + delta));
+        jQuantidade.setText(String.valueOf(quantidade + delta));
     }
 
-    private void erroBanco(DataAccessException e) {
-        JOptionPane.showMessageDialog(null, e.getMessage(), "Erro no banco de dados", JOptionPane.ERROR_MESSAGE);
-    }
-    
-     public void limpar() {
-                jNome.setText("");
-                jQuantidade.setText("");
-                jValorCompra.setText("");
-                jMarca.setText("");
-                jData.setText("");
-                jValorVenda.setText("");
-                jCategoria.setText("");
-                jDescricao.setText("");
-                jcFornecedor.setText("");
-                jPrateleira.setText("");
+    private void limpar() {
+        Telas.limpar(jNome, jQuantidade, jValorCompra, jMarca, jData, jValorVenda, jCategoria, jDescricao,
+                jcFornecedor, jPrateleira);
     }
 
-        public String modoDep;
-
-    // Liga e desliga os componentes da tela conforme o modo atual.
-    public void ManipulaInterfaceDep() {
-        // "test" só liga a pesquisa quando a tabela tem produtos.
-        if (modoDep.equals("test")) {
-            Telas.habilitar(jTabela.getRowCount() > 0, jLoad, jPesquisar, jPesquisa, escolha);
-            return;
-        }
-        if (!Telas.MODOS.contains(modoDep)) {
-            JOptionPane.showMessageDialog(null, "Modo inválido");
-            return;
-        }
-        boolean novo = modoDep.equals("Novo");
-        boolean editar = modoDep.equals("Editar");
-        boolean selecao = modoDep.equals("Selecao");
+    // Liga e desliga os componentes da tela conforme o modo.
+    private void mudarModo(Modo modo) {
+        boolean novo = modo == Modo.NOVO;
+        boolean editar = modo == Modo.EDITAR;
+        boolean selecao = modo == Modo.SELECAO;
         Telas.habilitar(novo || editar, jNome, jQuantidade, menos, mais, jValorCompra, jMarca, jData,
                 jValorVenda, jCategoria, jDescricao, jcFornecedor, jPrateleira, jbLimpar);
         Telas.habilitar(selecao, jCLinha, jEdit, jExcluir);
@@ -790,69 +726,38 @@ public class ProdutosView extends javax.swing.JFrame {
         Telas.habilitar(novo, jbCadastrar);
         Telas.habilitar(editar, jSalvar);
         Telas.habilitar(!novo && !editar, jbNovo);
-        // O modo "Excluir" não mexe na pesquisa.
-        if (!modoDep.equals("Excluir")) {
+        // O modo inicial não mexe na pesquisa.
+        if (modo != Modo.INICIAL) {
             Telas.habilitar(selecao, jLoad, jPesquisar, jPesquisa, escolha);
         }
     }
 
-    public Color BackGround = Color.CYAN;
-
-    public void salvar() {
-        if (BackGround != Color.ORANGE) {
-            jTabela.setSelectionBackground(BackGround);
-        } else {
-            BackGround = jTabela.getSelectionBackground();
-        }
-        int linha = jTabela.getSelectedRow();
-        if (linha < 0) {
-            return;
-        }
-        try {
-            service.atualizar(lerFormulario(Modelo.getProduto(linha).id()));
-        } catch (ValidacaoException e) {
-            avisar(e);
-            return;
-        } catch (DataAccessException e) {
-            erroBanco(e);
-            return;
-        }
-        modoDep = "Excluir";
-        ManipulaInterfaceDep();
-        LoadTable();
-        limpar();
+    private void liberarPesquisaSeHouverProdutos() {
+        Telas.habilitar(jTabela.getRowCount() > 0, jLoad, jPesquisar, jPesquisa, escolha);
     }
-        
-        public void eventTable(){
-        
-        if(BackGround != Color.ORANGE && BackGround != Color.CYAN){
-            jTabela.setSelectionBackground(BackGround);
-        }else{
-            BackGround = jTabela.getSelectionBackground();
-        } 
-        
-            int aux = jTabela.getSelectedRow();
-            if (aux >= 0 && aux < Modelo.getRowCount()) {
-                
-                Produto D = Modelo.getProduto(aux);
 
-                jNome.setText(D.nome());
-                jCodigoProduto.setText(D.codigo_produto());
-                jValorCompra.setText(D.valor_da_compra());
-                jMarca.setText(D.marca());
-                jData.setText(D.data_da_compra());
-                jValorVenda.setText(D.valor_da_venda());
-                jCategoria.setText(D.categoria());
-                jDescricao.setText(D.descricao());
-                jcFornecedor.setText(D.fornecedor());
-                jPrateleira.setText(D.prateleira());
-                jQuantidade.setText(D.quant());
-                
-                modoDep = "Selecao";
-                ManipulaInterfaceDep();
-            }
+    // Copia a linha selecionada da tabela para o formulário.
+    private void mostrarSelecionado() {
+        jTabela.setSelectionBackground(corSelecao);
+        int linha = jTabela.getSelectedRow();
+        if (linha < 0 || linha >= modelo.getRowCount()) {
+            return;
+        }
+        Produto p = modelo.getProduto(linha);
+        jNome.setText(p.nome());
+        jCodigoProduto.setText(p.codigoProduto());
+        jValorCompra.setText(p.valorCompra());
+        jMarca.setText(p.marca());
+        jData.setText(p.dataCompra());
+        jValorVenda.setText(p.valorVenda());
+        jCategoria.setText(p.categoria());
+        jDescricao.setText(p.descricao());
+        jcFornecedor.setText(p.fornecedor());
+        jPrateleira.setText(p.prateleira());
+        jQuantidade.setText(p.quantidade());
+        mudarModo(Modo.SELECAO);
+    }
 
-    }        
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> escolha;
     private javax.swing.JButton jCLinha;

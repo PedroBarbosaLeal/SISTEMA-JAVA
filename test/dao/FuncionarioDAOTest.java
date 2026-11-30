@@ -66,7 +66,7 @@ class FuncionarioDAOTest {
 
 
         dao.atualizar(new Funcionario(f.id(), f.nome(), "TESTE-999", "novo@teste.com", f.fone(), f.idade(),
-                f.salario(), f.fonec(), f.numero(), f.data(), f.departamento(), f.funcao(), f.observacao(),
+                f.salario(), f.celular(), f.numero(), f.data(), f.departamento(), f.funcao(), f.observacao(),
                 f.sexo()));
 
 
