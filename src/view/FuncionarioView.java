@@ -7,9 +7,10 @@ package view;
 
 import control.Funcionario;
 import db.DataAccessException;
-import dao.FuncionarioDAO;
 import java.awt.Color;
 import javax.swing.JOptionPane;
+import service.FuncionarioService;
+import service.ValidacaoException;
 import tablemodel.FuncionarioTM;
 
 /**
@@ -19,12 +20,11 @@ import tablemodel.FuncionarioTM;
 public class FuncionarioView extends javax.swing.JFrame {
 
         private FuncionarioTM Modelo;
-        private final FuncionarioDAO dao = new FuncionarioDAO();
-        private static final String CPF_VAZIO = "   .   .   -  ";
+        private final FuncionarioService service = new FuncionarioService();
     
         public void LoadTable(){
             try {
-                Modelo = new FuncionarioTM(dao.listar());
+                Modelo = new FuncionarioTM(service.listar());
             } catch (DataAccessException e) {
                 erroBanco(e);
                 Modelo = new FuncionarioTM();
@@ -489,7 +489,7 @@ public class FuncionarioView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluirTodos();
+            service.excluirTodos();
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -508,7 +508,7 @@ public class FuncionarioView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluir(Modelo.getFuncionario(linha).id);
+            service.excluir(Modelo.getFuncionario(linha).id());
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -543,41 +543,22 @@ public class FuncionarioView extends javax.swing.JFrame {
 
 
 
-    public Funcionario lerFormulario() {
-        Funcionario f = new Funcionario();
-        f.nome = jNome.getText();
-        f.cpf = jCpf.getText();
-        f.email = jEmail.getText();
-        f.fone = jFone.getText();
-        f.idade = jIdade.getText();
-        f.salario = jSalario.getText();
-        f.fonec = jCelular.getText();
-        f.numero = jNumero.getText();
-        f.data = jcData.getText();
-        f.departamento = jDepartamento.getText();
-        f.funcao = jFuncao.getText();
-        f.observacao = jObservacao.getText();
+    public Funcionario lerFormulario(int id) {
+        String sexo;
         if (jrMasculino.isSelected()) {
-            f.sexo = "Masculino";
+            sexo = "Masculino";
         } else if (jrFeminino.isSelected()) {
-            f.sexo = "Feminino";
+            sexo = "Feminino";
         } else {
-            f.sexo = "NÃO INFORMADO";
+            sexo = "NÃO INFORMADO";
         }
-        return f;
+        return new Funcionario(id, jNome.getText(), jCpf.getText(), jEmail.getText(), jFone.getText(),
+                jIdade.getText(), jSalario.getText(), jCelular.getText(), jNumero.getText(), jcData.getText(),
+                jDepartamento.getText(), jFuncao.getText(), jObservacao.getText(), sexo);
     }
 
-    private boolean validar(Funcionario f) {
-        if (f.nome.isEmpty() || CPF_VAZIO.equals(f.cpf)) {
-            JOptionPane.showMessageDialog(null, "Nome ou CPF não inserido.",
-                    "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        if (dao.cpfEmUso(f.cpf, f.id)) {
-            JOptionPane.showMessageDialog(null, "O CPF já existe na lista de registros");
-            return false;
-        }
-        return true;
+    private void avisar(ValidacaoException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage(), "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
     }
 
     private void erroBanco(DataAccessException e) {
@@ -589,12 +570,11 @@ public class FuncionarioView extends javax.swing.JFrame {
 
 
     private void jBcadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBcadastrarActionPerformed
-        Funcionario f = lerFormulario();
         try {
-            if (!validar(f)) {
-                return;
-            }
-            dao.inserir(f);
+            service.cadastrar(lerFormulario(0));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -630,13 +610,11 @@ public class FuncionarioView extends javax.swing.JFrame {
             if (linha < 0) {
                 return;
             }
-            Funcionario f = lerFormulario();
-            f.id = Modelo.getFuncionario(linha).id;
             try {
-                if (!validar(f)) {
-                    return;
-                }
-                dao.atualizar(f);
+                service.atualizar(lerFormulario(Modelo.getFuncionario(linha).id()));
+            } catch (ValidacaoException e) {
+                avisar(e);
+                return;
             } catch (DataAccessException e) {
                 erroBanco(e);
                 return;
@@ -661,22 +639,22 @@ public class FuncionarioView extends javax.swing.JFrame {
                 
                 Funcionario D = Modelo.getFuncionario(aux);
 
-                jNome.setText(D.nome);
-                jCpf.setText(D.cpf);
-                jEmail.setText(D.email);
-                jFone.setText(D.fone);
-                jIdade.setText(D.idade);
-                jSalario.setText(D.salario);
-                jCelular.setText(D.fonec);
-                jNumero.setText(D.numero);
-                jcData.setText(D.data);
-                jDepartamento.setText(D.departamento);
-                jFuncao.setText(D.funcao);
-                jObservacao.setText(D.observacao);
+                jNome.setText(D.nome());
+                jCpf.setText(D.cpf());
+                jEmail.setText(D.email());
+                jFone.setText(D.fone());
+                jIdade.setText(D.idade());
+                jSalario.setText(D.salario());
+                jCelular.setText(D.fonec());
+                jNumero.setText(D.numero());
+                jcData.setText(D.data());
+                jDepartamento.setText(D.departamento());
+                jFuncao.setText(D.funcao());
+                jObservacao.setText(D.observacao());
                 
-                    if ("Masculino".equals(D.sexo)) {
+                    if ("Masculino".equals(D.sexo())) {
                         jrMasculino.setSelected(true);
-                    } else if ("Feminino".equals(D.sexo)) {
+                    } else if ("Feminino".equals(D.sexo())) {
                         jrFeminino.setSelected(true);
                     }
                 

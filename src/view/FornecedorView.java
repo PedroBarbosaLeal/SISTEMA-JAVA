@@ -7,9 +7,10 @@ package view;
 
 
 import control.Fornecedor;
-import dao.FornecedorDAO;
 import db.DataAccessException;
 import javax.swing.JOptionPane;
+import service.FornecedorService;
+import service.ValidacaoException;
 import tablemodel.FornecedorTM;
 import java.awt.Color;
 /**
@@ -24,10 +25,7 @@ public class FornecedorView extends javax.swing.JFrame {
     //.........................................
 
 
-    private final FornecedorDAO dao = new FornecedorDAO();
-
-
-    private static final String CNPJ_VAZIO = "  .   .   /    -  ";
+    private final FornecedorService service = new FornecedorService();
 
     public String modoDep;
 
@@ -50,7 +48,7 @@ public class FornecedorView extends javax.swing.JFrame {
     public void LoadTable(){
         //Modelo recebe a criação de tabelas
         try {
-            Modelo = new FornecedorTM(dao.listar());
+            Modelo = new FornecedorTM(service.listar());
         } catch (DataAccessException e) {
             erroBanco(e);
             Modelo = new FornecedorTM();
@@ -504,12 +502,11 @@ public class FornecedorView extends javax.swing.JFrame {
 
 
     private void jbCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCadastrarActionPerformed
-        Fornecedor f = lerFormulario();
         try {
-            if (!validar(f)) {
-                return;
-            }
-            dao.inserir(f);
+            service.cadastrar(lerFormulario(0));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -521,16 +518,8 @@ public class FornecedorView extends javax.swing.JFrame {
     }//GEN-LAST:event_jbCadastrarActionPerformed
 
 
-    private boolean validar(Fornecedor f) {
-        if (f.nome.isEmpty() || CNPJ_VAZIO.equals(f.cnpj)) {
-            JOptionPane.showMessageDialog(null, "Nome ou CNPJ não inserido.", "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        if (dao.cnpjEmUso(f.cnpj, f.id)) {
-            JOptionPane.showMessageDialog(null, "O CNPJ já existe na lista de registros");
-            return false;
-        }
-        return true;
+    private void avisar(ValidacaoException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage(), "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
     }
 
 
@@ -538,21 +527,10 @@ public class FornecedorView extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(null, e.getMessage(), "Erro no banco de dados", JOptionPane.ERROR_MESSAGE);
     }
 
-    public Fornecedor lerFormulario(){
-        Fornecedor f = new Fornecedor();
-        f.nome = jNome.getText();
-        f.cnpj = jCnpj.getText();
-        f.email = jEmail.getText();
-        f.fone = jFone.getText();
-        f.numero = jNumero.getText();
-        f.descricao = jDescricao.getText();
-        f.fonec = jCelular.getText();
-        f.cep = jCep.getText();
-        f.bairro = jBairro.getText();
-        f.estado = jEstado.getText();
-        f.cidade = jCidade.getText();
-        f.rua = jRua.getText();
-        return f;
+    public Fornecedor lerFormulario(int id){
+        return new Fornecedor(id, jNome.getText(), jCnpj.getText(), jEmail.getText(), jFone.getText(),
+                jNumero.getText(), jDescricao.getText(), jCelular.getText(), jCep.getText(), jBairro.getText(),
+                jEstado.getText(), jCidade.getText(), jRua.getText());
     }
 
     private void jExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jExcluirActionPerformed
@@ -563,7 +541,7 @@ public class FornecedorView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluirTodos();
+            service.excluirTodos();
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -591,18 +569,18 @@ public class FornecedorView extends javax.swing.JFrame {
             Fornecedor D = Modelo.getFornecedor(aux);
 
 
-            jNome.setText(D.nome);
-            jCnpj.setText(D.cnpj);
-            jEmail.setText(D.email);
-            jFone.setText(D.fone);
-            jNumero.setText(D.numero);
-            jDescricao.setText(D.descricao);
-            jCelular.setText(D.fonec);
-            jCep.setText(D.cep);
-            jBairro.setText(D.bairro);
-            jEstado.setText(D.estado);
-            jCidade.setText(D.cidade);
-            jRua.setText(D.rua);
+            jNome.setText(D.nome());
+            jCnpj.setText(D.cnpj());
+            jEmail.setText(D.email());
+            jFone.setText(D.fone());
+            jNumero.setText(D.numero());
+            jDescricao.setText(D.descricao());
+            jCelular.setText(D.fonec());
+            jCep.setText(D.cep());
+            jBairro.setText(D.bairro());
+            jEstado.setText(D.estado());
+            jCidade.setText(D.cidade());
+            jRua.setText(D.rua());
 
             modoDep = "Selecao";
             ManipulaInterfaceDep();
@@ -619,13 +597,11 @@ public class FornecedorView extends javax.swing.JFrame {
         if (linha < 0) {
             return;
         }
-        Fornecedor f = lerFormulario();
-        f.id = Modelo.getFornecedor(linha).id;
         try {
-            if (!validar(f)) {
-                return;
-            }
-            dao.atualizar(f);
+            service.atualizar(lerFormulario(Modelo.getFornecedor(linha).id()));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -642,7 +618,7 @@ public class FornecedorView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluir(Modelo.getFornecedor(linha).id);
+            service.excluir(Modelo.getFornecedor(linha).id());
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
