@@ -816,41 +816,6 @@ public class ProdutosView extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(null, e.getMessage(), "Erro no banco de dados", JOptionPane.ERROR_MESSAGE);
     }
     
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ProdutosView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ProdutosView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ProdutosView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ProdutosView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new ProdutosView().setVisible(true);
-            }
-        });
-    }
-    
      public void limpar() {
                 jNome.setText("");
                 jQuantidade.setText("");
@@ -865,150 +830,35 @@ public class ProdutosView extends javax.swing.JFrame {
     }
 
         public String modoDep;
-    
-        public void ManipulaInterfaceDep() {
-            
-            int aux = jTabela.getRowCount();
-            
-            
-        switch (modoDep) {
-            
-            case "Novo":
-                jbCadastrar.setEnabled(true);
-                jbLimpar.setEnabled(true);
-                jCLinha.setEnabled(false);
-                
-                jLoad.setEnabled(false);
-                jPesquisar.setEnabled(false);
-                jPesquisa.setEnabled(false);
-                escolha.setEnabled(false);
-                
-                jNome.setEnabled(true);
-                jQuantidade.setEnabled(true);
-                menos.setEnabled(true);
-                mais.setEnabled(true);
-                jCodigoProduto.setEnabled(false);
-                jValorCompra.setEnabled(true);
-                jMarca.setEnabled(true);
-                jData.setEnabled(true);
-                jValorVenda.setEnabled(true);
-                jCategoria.setEnabled(true);
-                jDescricao.setEnabled(true);
-                jcFornecedor.setEnabled(true);
-                jPrateleira.setEnabled(true);
-                
-                jbNovo.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
 
-                break;
-
-            case "Editar":
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(true);
-                
-                jLoad.setEnabled(false);
-                jPesquisar.setEnabled(false);
-                jPesquisa.setEnabled(false);
-                escolha.setEnabled(false);
-                
-                jNome.setEnabled(true);
-                jQuantidade.setEnabled(true);
-                menos.setEnabled(true);
-                mais.setEnabled(true);
-                jCodigoProduto.setEnabled(false);
-                jValorCompra.setEnabled(true);
-                jMarca.setEnabled(true);
-                jData.setEnabled(true);
-                jValorVenda.setEnabled(true);
-                jCategoria.setEnabled(true);
-                jDescricao.setEnabled(true);
-                jcFornecedor.setEnabled(true);
-                jPrateleira.setEnabled(true);
-                
-                jEdit.setEnabled(false);
-                jbNovo.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(true);
-
-                break;
-
-            case "Excluir":
-                jbNovo.setEnabled(true);
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jCLinha.setEnabled(false);
-                
-                jNome.setEnabled(false);
-                jQuantidade.setEnabled(false);
-                menos.setEnabled(false);
-                mais.setEnabled(false);
-                jCodigoProduto.setEnabled(false);
-                jValorCompra.setEnabled(false);
-                jMarca.setEnabled(false);
-                jData.setEnabled(false);
-                jValorVenda.setEnabled(false);
-                jCategoria.setEnabled(false);
-                jDescricao.setEnabled(false);
-                jcFornecedor.setEnabled(false);
-                jPrateleira.setEnabled(false);
-                
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-
-                break;
-
-            case "Selecao":
-                jbCadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jbNovo.setEnabled(true);
-                
-                jNome.setEnabled(false);
-                jQuantidade.setEnabled(false);
-                menos.setEnabled(false);
-                mais.setEnabled(false);
-                jCodigoProduto.setEnabled(false);
-                jValorCompra.setEnabled(false);
-                jMarca.setEnabled(false);
-                jData.setEnabled(false);
-                jValorVenda.setEnabled(false);
-                jCategoria.setEnabled(false);
-                jDescricao.setEnabled(false);
-                jcFornecedor.setEnabled(false);
-                jPrateleira.setEnabled(false);
-                
-                jExcluir.setEnabled(true);
-                jSalvar.setEnabled(false);
-                jCLinha.setEnabled(true);
-                jEdit.setEnabled(true);      
-
-                jLoad.setEnabled(true);
-                jPesquisar.setEnabled(true);
-                jPesquisa.setEnabled(true);
-                escolha.setEnabled(true);
-                break;
-                
-            case "test":
-                if(aux == 0){
-                jLoad.setEnabled(false);
-                jPesquisar.setEnabled(false);
-                jPesquisa.setEnabled(false);
-                escolha.setEnabled(false);
-            }else{
-                jLoad.setEnabled(true);
-                jPesquisar.setEnabled(true);
-                jPesquisa.setEnabled(true);
-                escolha.setEnabled(true);
-            }
-                break;
-            default:
-                JOptionPane.showMessageDialog(null, "Modo inválido");
+    // Liga e desliga os componentes da tela conforme o modo atual.
+    public void ManipulaInterfaceDep() {
+        // "test" só liga a pesquisa quando a tabela tem produtos.
+        if (modoDep.equals("test")) {
+            Telas.habilitar(jTabela.getRowCount() > 0, jLoad, jPesquisar, jPesquisa, escolha);
+            return;
+        }
+        if (!Telas.MODOS.contains(modoDep)) {
+            JOptionPane.showMessageDialog(null, "Modo inválido");
+            return;
+        }
+        boolean novo = modoDep.equals("Novo");
+        boolean editar = modoDep.equals("Editar");
+        boolean selecao = modoDep.equals("Selecao");
+        Telas.habilitar(novo || editar, jNome, jQuantidade, menos, mais, jValorCompra, jMarca, jData,
+                jValorVenda, jCategoria, jDescricao, jcFornecedor, jPrateleira, jbLimpar);
+        Telas.habilitar(selecao, jCLinha, jEdit, jExcluir);
+        Telas.habilitar(false, jCodigoProduto);
+        Telas.habilitar(novo, jbCadastrar);
+        Telas.habilitar(editar, jSalvar);
+        Telas.habilitar(!novo && !editar, jbNovo);
+        // O modo "Excluir" não mexe na pesquisa.
+        if (!modoDep.equals("Excluir")) {
+            Telas.habilitar(selecao, jLoad, jPesquisar, jPesquisa, escolha);
         }
     }
-        public Color BackGround = Color.CYAN;
+
+    public Color BackGround = Color.CYAN;
 
     public void salvar() {
         if (BackGround != Color.ORANGE) {

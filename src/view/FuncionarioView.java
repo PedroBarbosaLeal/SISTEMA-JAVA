@@ -480,111 +480,25 @@ public class FuncionarioView extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
         public String modoDep;
-        public void ManipulaInterfaceDep() {
-        switch (modoDep) {
 
-            case "Novo":
-                jBcadastrar.setEnabled(true);
-                jbLimpar.setEnabled(true);
-                jCLinha.setEnabled(false);
-                jNome.setEnabled(true);
-                jCpf.setEnabled(true);
-                jFone.setEnabled(true);
-                jIdade.setEnabled(true);
-                jFuncao.setEnabled(true);
-                jCelular.setEnabled(true);
-                jEmail.setEnabled(true);
-                jDepartamento.setEnabled(true);
-                jcData.setEnabled(true);
-                jSalario.setEnabled(true);
-                jNumero.setEnabled(true);
-                jrMasculino.setEnabled(true);
-                jrFeminino.setEnabled(true);
-                jbNovo.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-                jObservacao.setEnabled(true);
-                break;
-
-            case "Editar":
-                jBcadastrar.setEnabled(false);
-                jbLimpar.setEnabled(true);
-                jNome.setEnabled(true);
-                jCpf.setEnabled(true);
-                jFone.setEnabled(true);
-                jIdade.setEnabled(true);
-                jFuncao.setEnabled(true);
-                jCelular.setEnabled(true);
-                jEmail.setEnabled(true);
-                jDepartamento.setEnabled(true);
-                jcData.setEnabled(true);
-                jSalario.setEnabled(true);
-                jNumero.setEnabled(true);
-                jrMasculino.setEnabled(true);
-                jrFeminino.setEnabled(true);
-                jEdit.setEnabled(false);
-                jbNovo.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(true);
-                jObservacao.setEnabled(true);
-                break;
-
-            case "Excluir":
-                jbNovo.setEnabled(true);
-                jBcadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jCLinha.setEnabled(false);
-                jNome.setEnabled(false);
-                jCpf.setEnabled(false);
-                jFone.setEnabled(false);
-                jIdade.setEnabled(false);
-                jFuncao.setEnabled(false);
-                jCelular.setEnabled(false);
-                jEmail.setEnabled(false);
-                jDepartamento.setEnabled(false);
-                jSalario.setEnabled(false);
-                jcData.setEnabled(false);
-                jNumero.setEnabled(false);
-                jrMasculino.setEnabled(false);
-                jrFeminino.setEnabled(false);
-                jExcluir.setEnabled(false);
-                jSalvar.setEnabled(false);
-                jEdit.setEnabled(false);
-                jObservacao.setEnabled(false);
-                break;
-
-            case "Selecao":
-                jBcadastrar.setEnabled(false);
-                jbLimpar.setEnabled(false);
-                jbNovo.setEnabled(true);
-                jNome.setEnabled(false);
-                jCpf.setEnabled(false);
-                jFone.setEnabled(false);
-                jIdade.setEnabled(false);
-                jFuncao.setEnabled(false);
-                jCelular.setEnabled(false);
-                jEmail.setEnabled(false);
-                jDepartamento.setEnabled(false);
-                jcData.setEnabled(false);
-                jSalario.setEnabled(false);
-                jNumero.setEnabled(false);
-                jrMasculino.setEnabled(false);
-                jrFeminino.setEnabled(false);
-                jExcluir.setEnabled(true);
-                jSalvar.setEnabled(false);
-                jCLinha.setEnabled(true);
-                jEdit.setEnabled(true);      
-                jObservacao.setEnabled(false);
-                break;
-            default:
-                JOptionPane.showMessageDialog(null, "Modo inválido");
+    // Liga e desliga os componentes da tela conforme o modo atual.
+    public void ManipulaInterfaceDep() {
+        if (!Telas.MODOS.contains(modoDep)) {
+            JOptionPane.showMessageDialog(null, "Modo inválido");
+            return;
         }
+        boolean novo = modoDep.equals("Novo");
+        boolean editar = modoDep.equals("Editar");
+        boolean selecao = modoDep.equals("Selecao");
+        Telas.habilitar(novo || editar, jNome, jCpf, jFone, jIdade, jFuncao, jCelular, jEmail, jDepartamento,
+                jcData, jSalario, jNumero, jObservacao, jrMasculino, jrFeminino, jbLimpar);
+        Telas.habilitar(selecao, jCLinha, jEdit, jExcluir);
+        Telas.habilitar(novo, jBcadastrar);
+        Telas.habilitar(editar, jSalvar);
+        Telas.habilitar(!novo && !editar, jbNovo);
     }
-        
-        
-       public void limpar() {
+
+    public void limpar() {
         jNome.setText("");
         jCpf.setText("");
         jFone.setText("");
@@ -836,41 +750,6 @@ public class FuncionarioView extends javax.swing.JFrame {
                 ManipulaInterfaceDep();
             }
 
-    }
-    
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(FuncionarioView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(FuncionarioView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(FuncionarioView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(FuncionarioView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new FuncionarioView().setVisible(true);
-            }
-        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
