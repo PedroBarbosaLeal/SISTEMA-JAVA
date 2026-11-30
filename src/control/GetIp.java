@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package control;
 
 import java.net.InetAddress;
@@ -10,53 +5,42 @@ import java.net.NetworkInterface;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.util.Collections;
-import java.util.Enumeration;
 
 /**
- *
- * @author FERNANDO ROGI
+ * Monta o texto com os enderecos de rede da maquina, mostrado na tela de conexao.
  */
 public class GetIp {
 
+    private static final String SEPARADOR =
+            "\n ----------------------------------------------------------------------------------- \n";
+
     public static String Get() throws UnknownHostException, SocketException {
-        String ip = "";
-        // Imprime apenas "localhost/127.0.0.1"
+        StringBuilder ip = new StringBuilder();
         for (InetAddress ia : InetAddress.getAllByName("localhost")) {
-            ip += "localhost: " + ia + "\n";
+            ip.append("localhost: ").append(ia).append("\n");
         }
-        // Deve imprimir todos os endereços do host local. 
         for (InetAddress ia : InetAddress.getAllByName(InetAddress.getLocalHost().getHostName())) {
-            ip += ia + "\n";
+            ip.append(ia).append("\n");
         }
-        ip += "\n ----------------------------------------------------------------------------------- \n";
-        // No caso de uma máquina Linux, é necessário listar as interfaces de rede. Normalmente a primeira placa de rede é eth0,
-        // mas em uma máquina Solaris as interfaces de rede têm nomes diferentes e relacionados com o driver usado.
+        ip.append(SEPARADOR);
         for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
-            ip += ("Interface de rede: " + ni.getName() + " (" + ni.getDisplayName() + ")") + "\n";
-            ip += ("Endereços de rede associados à interface " + ni.getName() + ":") + "\n";
+            ip.append("Interface de rede: ").append(ni.getName())
+                    .append(" (").append(ni.getDisplayName()).append(")\n");
+            ip.append("Endereços de rede associados à interface ").append(ni.getName()).append(":\n");
             for (InetAddress ia : Collections.list(ni.getInetAddresses())) {
-                ip += ia + "\n";
-            };
-        }
-        
-        ip += " \n ----------------------------------------------------------------------------------- \n";
-        
-        Enumeration nis = null;
-        try {
-            nis = NetworkInterface.getNetworkInterfaces();
-        } catch (SocketException e) {
-            e.printStackTrace();
-        }
-        while (nis.hasMoreElements()) {
-            NetworkInterface ni = (NetworkInterface) nis.nextElement();
-            Enumeration ias = ni.getInetAddresses();
-            while (ias.hasMoreElements()) {
-                InetAddress ia = (InetAddress) ias.nextElement();
-                if (!ni.getName().equals("lo")) {
-                    ip += (ia.getHostAddress())+"\n";
-                }
+                ip.append(ia).append("\n");
             }
         }
-        return ip;
+        ip.append(" ").append(SEPARADOR);
+        for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+            if (ni.getName().equals("lo")) {
+                continue;
+            }
+            for (InetAddress ia : Collections.list(ni.getInetAddresses())) {
+                ip.append(ia.getHostAddress()).append("\n");
+            }
+        }
+        return ip.toString();
     }
 }
+
