@@ -73,10 +73,6 @@ public class Funcionario {
         return salario;
     }
 
-    public void setSalario(String salario) {
-        this.salario = salario;
-    }
-
     public String getFonec() {
         return fonec;
     }
@@ -97,32 +93,16 @@ public class Funcionario {
         return data;
     }
 
-    public void setData(String data) {
-        this.data = data;
-    }
-
     public String getDepartamento() {
         return departamento;
-    }
-
-    public void setDepartamento(String departamento) {
-        this.departamento = departamento;
     }
 
     public String getFuncao() {
         return funcao;
     }
 
-    public void setFuncao(String funcao) {
-        this.funcao = funcao;
-    }
-
     public String getObservacao() {
         return observacao;
-    }
-
-    public void setObservacao(String observacao) {
-        this.observacao = observacao;
     }
 
     public String getSexo() {
