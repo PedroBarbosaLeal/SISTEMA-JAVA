@@ -9,7 +9,7 @@ import java.util.List;
 public class FornecedorTM extends GenericTM<Fornecedor> {
 
 
-    private static final String[] COLUNAS = {"Nome", "CNPJ", "E-mail", "Fone", "Numero", "Descricao",
+    private static final String[] COLUNAS = {"Nome", "CNPJ", "E-mail", "Fone", "Número", "Descrição",
             "Celular", "CEP", "Bairro", "Estado", "Cidade", "Rua"};
 
 
@@ -21,7 +21,7 @@ public class FornecedorTM extends GenericTM<Fornecedor> {
     public FornecedorTM(List<Fornecedor> lista) {
         super(lista, COLUNAS, List.of(
                 Fornecedor::nome, Fornecedor::cnpj, Fornecedor::email, Fornecedor::fone,
-                Fornecedor::numero, Fornecedor::descricao, Fornecedor::fonec, Fornecedor::cep,
+                Fornecedor::numero, Fornecedor::descricao, Fornecedor::celular, Fornecedor::cep,
                 Fornecedor::bairro, Fornecedor::estado, Fornecedor::cidade, Fornecedor::rua));
     }
 

@@ -20,13 +20,13 @@ public class ProdutoTM extends GenericTM<Produto> {
 
     public ProdutoTM(List<Produto> lista) {
         super(lista, COLUNAS, List.of(
-                Produto::nome, Produto::marca, Produto::data_da_compra, Produto::valor_da_venda,
+                Produto::nome, Produto::marca, Produto::dataCompra, Produto::valorVenda,
                 Produto::categoria, Produto::descricao, Produto::fornecedor, Produto::prateleira,
-                Produto::quant));
+                Produto::quantidade));
     }
 
 
-    public Produto getProduto (int indice) {
+    public Produto getProduto(int indice) {
         return getLinha(indice);
     }
 }

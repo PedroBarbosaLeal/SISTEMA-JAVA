@@ -7,14 +7,17 @@ import java.net.UnknownHostException;
 import java.util.Collections;
 
 /**
- * Monta o texto com os enderecos de rede da maquina, mostrado na tela de conexao.
+ * Monta o texto com os endereços de rede da máquina, mostrado na tela de conexão.
  */
-public class GetIp {
+public final class EnderecosRede {
 
     private static final String SEPARADOR =
             "\n ----------------------------------------------------------------------------------- \n";
 
-    public static String Get() throws UnknownHostException, SocketException {
+    private EnderecosRede() {
+    }
+
+    public static String listar() throws UnknownHostException, SocketException {
         StringBuilder ip = new StringBuilder();
         for (InetAddress ia : InetAddress.getAllByName("localhost")) {
             ip.append("localhost: ").append(ia).append("\n");

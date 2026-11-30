@@ -19,7 +19,7 @@ public class ProdutoService {
     }
 
     public void cadastrar(Produto p) {
-        if (p.nome().isEmpty() || DATA_VAZIA.equals(p.data_da_compra())) {
+        if (p.nome().isEmpty() || DATA_VAZIA.equals(p.dataCompra())) {
             throw new ValidacaoException("Nome ou Data da compra não inserido.");
         }
         dao.inserir(p);

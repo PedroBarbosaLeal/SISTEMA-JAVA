@@ -1,25 +1,16 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package view;
+
 import config.DatabaseConfig;
+import control.EnderecosRede;
 import java.io.IOException;
-import java.net.SocketException;
-import java.net.UnknownHostException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+
 /**
  *
  * @author FERNANDO ROGI
  */
-public class conexao extends javax.swing.JFrame {
+public class ConexaoView extends javax.swing.JFrame {
 
-    /**
-     * Creates new form conexao
-     */
-    public conexao() {
+    public ConexaoView() {
         initComponents();
         try {
             DatabaseConfig config = DatabaseConfig.load();
@@ -150,7 +141,6 @@ public class conexao extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         DatabaseConfig config = new DatabaseConfig(
                 url.getText(), usr.getText(), new String(pass.getPassword()));
@@ -164,15 +154,11 @@ public class conexao extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         try {
-            jTextPane1.setText(control.GetIp.Get());
-        } catch (UnknownHostException ex) {
-            Logger.getLogger(conexao.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (SocketException ex) {
-            Logger.getLogger(conexao.class.getName()).log(Level.SEVERE, null, ex);
+            jTextPane1.setText(EnderecosRede.listar());
+        } catch (IOException ex) {
+            jTextPane1.setText("Não foi possível listar os endereços de rede: " + ex.getMessage());
         }
     }//GEN-LAST:event_jButton1ActionPerformed
-
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

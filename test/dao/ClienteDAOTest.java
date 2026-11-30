@@ -62,7 +62,7 @@ class ClienteDAOTest {
 
 
         dao.atualizar(new Cliente(c.id(), c.nome(), "TESTE-999", c.fone(), c.idade(), c.cidade(), c.sexo(),
-                c.fonec(), "novo@teste.com", c.cep(), c.estado(), c.bairro(), c.numero(), c.rua()));
+                c.celular(), "novo@teste.com", c.cep(), c.estado(), c.bairro(), c.numero(), c.rua()));
 
 
         assertNull(buscarPorCpf("TESTE-002"));

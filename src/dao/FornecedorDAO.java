@@ -29,7 +29,7 @@ public class FornecedorDAO extends GenericDAO<Fornecedor> {
 	public void inserir(Fornecedor f) {
 		executar("INSERT INTO fornecedores (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
 				f.nome(), f.cnpj(), f.email(), f.fone(), f.numero(), f.descricao(),
-				f.fonec(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua());
+				f.celular(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua());
 	}
 
 
@@ -37,7 +37,7 @@ public class FornecedorDAO extends GenericDAO<Fornecedor> {
 		executar("UPDATE fornecedores SET nome = ?, cnpj = ?, email = ?, fixo = ?, numero = ?, descricao = ?,"
 						+ " celular = ?, cep = ?, bairro = ?, estado = ?, cidade = ?, rua = ? WHERE id = ?",
 				f.nome(), f.cnpj(), f.email(), f.fone(), f.numero(), f.descricao(),
-				f.fonec(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua(), f.id());
+				f.celular(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua(), f.id());
 	}
 
 

@@ -62,7 +62,7 @@ class FornecedorDAOTest {
 
 
         dao.atualizar(new Fornecedor(f.id(), f.nome(), "TESTE-999", "novo@teste.com", f.fone(), f.numero(),
-                f.descricao(), f.fonec(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua()));
+                f.descricao(), f.celular(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua()));
 
 
         assertNull(buscarPorCnpj("TESTE-002"));

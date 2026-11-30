@@ -28,7 +28,7 @@ public class ClienteDAO extends GenericDAO<Cliente> {
 
 	public void inserir(Cliente c) {
 		executar("INSERT INTO cliente (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-				c.nome(), c.cpf(), c.fone(), c.idade(), c.cidade(), c.sexo(), c.fonec(),
+				c.nome(), c.cpf(), c.fone(), c.idade(), c.cidade(), c.sexo(), c.celular(),
 				c.email(), c.cep(), c.estado(), c.bairro(), c.numero(), c.rua());
 	}
 
@@ -36,7 +36,7 @@ public class ClienteDAO extends GenericDAO<Cliente> {
 	public void atualizar(Cliente c) {
 		executar("UPDATE cliente SET nome = ?, cpf = ?, fixo = ?, idade = ?, cidade = ?, sexo = ?, celular = ?,"
 						+ " email = ?, cep = ?, estado = ?, bairro = ?, numero = ?, rua = ? WHERE id = ?",
-				c.nome(), c.cpf(), c.fone(), c.idade(), c.cidade(), c.sexo(), c.fonec(),
+				c.nome(), c.cpf(), c.fone(), c.idade(), c.cidade(), c.sexo(), c.celular(),
 				c.email(), c.cep(), c.estado(), c.bairro(), c.numero(), c.rua(), c.id());
 	}
 

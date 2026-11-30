@@ -1,94 +1,39 @@
 package view;
 
-
 import control.Cliente;
-import tablemodel.ClienteTM;
+import db.DataAccessException;
 import java.awt.Color;
-import javax.swing.JOptionPane;
 import service.ClienteService;
 import service.ValidacaoException;
-import db.DataAccessException;
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+import tablemodel.ClienteTM;
+
 /**
  *
  * @author aluno
  */
 public final class ClienteView extends javax.swing.JFrame {
-    //iniciando variáveis globais
-    //Gerador chama a class tabela e dá um nome
-    private ClienteTM Modelo;
-    //..........................................
-
 
     private final ClienteService service = new ClienteService();
+    private ClienteTM modelo;
+    private final Color corSelecao;
 
-    //..................................................
-
-
-    //modoDep é uma variável que coleta Strings para ativar e desativar botões com um switch case
-    String modoDep;
-    //....................................................
-
-    //BackGround pega o backGround da tabela
-    Color BackGround = Color.CYAN;
-    //.......................................
-    //...................................
-    /**
-     * Creates new form InterfaceGra
-     */
     public ClienteView() {
-
-
         initComponents();
-
-        //RelativeNull é para a tela ficar centralizada
+        corSelecao = jTabela.getSelectionBackground();
         setLocationRelativeTo(null);
-        //.............................................
-
-        //Modo "Excluir" desativa a maioria dos botões
-        modoDep = "Excluir";
-        //..........................................
-
-        //Chama a função do modoDep
-        ManipulaInterfaceDep();
-        //.........................
-
-        LoadTable();
+        mudarModo(Modo.INICIAL);
+        carregarTabela();
     }
 
-    public void LoadTable(){
-        //Modelo recebe a criação de tabelas
+    private void carregarTabela() {
         try {
-            Modelo = new ClienteTM(service.listar());
+            modelo = new ClienteTM(service.listar());
         } catch (DataAccessException e) {
-            erroBanco(e);
-            Modelo = new ClienteTM();
+            Telas.erroBanco(this, e);
+            modelo = new ClienteTM();
         }
-        //..................................
-
-        //Seta o conteúdo de modelo na tabela local
-        jTabela.setModel(Modelo);
-        //.........................................
-
-        //Define as larguras de cada posição
-        jTabela.getColumnModel().getColumn(0).setPreferredWidth(140);
-        jTabela.getColumnModel().getColumn(1).setPreferredWidth(120);
-        jTabela.getColumnModel().getColumn(2).setPreferredWidth(120);
-        jTabela.getColumnModel().getColumn(3).setPreferredWidth(50);
-        jTabela.getColumnModel().getColumn(4).setPreferredWidth(130);
-        jTabela.getColumnModel().getColumn(5).setPreferredWidth(100);
-        jTabela.getColumnModel().getColumn(6).setPreferredWidth(130);
-        jTabela.getColumnModel().getColumn(7).setPreferredWidth(170);
-        jTabela.getColumnModel().getColumn(8).setPreferredWidth(100);
-        jTabela.getColumnModel().getColumn(9).setPreferredWidth(100);
-        jTabela.getColumnModel().getColumn(10).setPreferredWidth(100);
-        jTabela.getColumnModel().getColumn(11).setPreferredWidth(50);
-        jTabela.getColumnModel().getColumn(12).setPreferredWidth(100);
-        //..................................
+        jTabela.setModel(modelo);
+        Telas.definirLarguras(jTabela, 140, 120, 120, 50, 130, 100, 130, 170, 100, 100, 100, 50, 100);
     }
 
 
@@ -523,21 +468,13 @@ public final class ClienteView extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-
-
-
-    // Liga e desliga os componentes da tela conforme o modo atual.
-    public void ManipulaInterfaceDep() {
-        if (!Telas.MODOS.contains(modoDep)) {
-            JOptionPane.showMessageDialog(null, "Modo inválido");
-            return;
-        }
-        boolean novo = modoDep.equals("Novo");
-        boolean editar = modoDep.equals("Editar");
-        boolean selecao = modoDep.equals("Selecao");
+    // Liga e desliga os componentes da tela conforme o modo.
+    private void mudarModo(Modo modo) {
+        boolean novo = modo == Modo.NOVO;
+        boolean editar = modo == Modo.EDITAR;
         Telas.habilitar(novo || editar, jNome, jCpf, jFone, jIdade, jCidade, jCelular, jEmail, jCep,
                 jEstado, jBairro, jNumero, jRua, jrMasculino, jrFeminino, jbLimpar);
-        Telas.habilitar(selecao, jCLinha, jEdit, jExcluir);
+        Telas.habilitar(modo == Modo.SELECAO, jCLinha, jEdit, jExcluir);
         Telas.habilitar(novo, jbCadastrar);
         Telas.habilitar(editar, jSalvar);
         Telas.habilitar(!novo && !editar, jbNovo);
@@ -547,30 +484,18 @@ public final class ClienteView extends javax.swing.JFrame {
         try {
             service.cadastrar(lerFormulario(0));
         } catch (ValidacaoException e) {
-            avisar(e);
+            Telas.avisar(this, e);
             return;
         } catch (DataAccessException e) {
-            erroBanco(e);
+            Telas.erroBanco(this, e);
             return;
         }
-        modoDep = "Excluir";
-        ManipulaInterfaceDep();
-        LoadTable();
+        mudarModo(Modo.INICIAL);
+        carregarTabela();
         limpar();
     }//GEN-LAST:event_jbCadastrarActionPerformed
 
-
-    private void avisar(ValidacaoException e) {
-        JOptionPane.showMessageDialog(null, e.getMessage(), "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
-    }
-
-
-    private void erroBanco(DataAccessException e) {
-        JOptionPane.showMessageDialog(null, e.getMessage(), "Erro no banco de dados", JOptionPane.ERROR_MESSAGE);
-    }
-
-
-    public Cliente lerFormulario(int id){
+    private Cliente lerFormulario(int id) {
         String sexo;
         if (jrMasculino.isSelected()) {
             sexo = "Masculino";
@@ -584,88 +509,53 @@ public final class ClienteView extends javax.swing.JFrame {
                 jEstado.getText(), jBairro.getText(), jNumero.getText(), jRua.getText());
     }
 
-
-
-
-
     private void jbLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbLimparActionPerformed
         limpar();
     }//GEN-LAST:event_jbLimparActionPerformed
 
-
-
-
-
-
-
-
-
-
-
-
     private void jbNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbNovoActionPerformed
-        modoDep = "Novo";
-        ManipulaInterfaceDep();
+        mudarModo(Modo.NOVO);
         limpar();
     }//GEN-LAST:event_jbNovoActionPerformed
 
-
     private void jSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSalvarActionPerformed
-        salvar();
-    }//GEN-LAST:event_jSalvarActionPerformed
-
-    public void salvar(){
-
-        if(BackGround != Color.ORANGE){
-            jTabela.setSelectionBackground(BackGround);
-        }else{
-            BackGround = jTabela.getSelectionBackground();
-        }
-
+        jTabela.setSelectionBackground(corSelecao);
         int linha = jTabela.getSelectedRow();
         if (linha < 0) {
             return;
         }
         try {
-            service.atualizar(lerFormulario(Modelo.getCliente(linha).id()));
+            service.atualizar(lerFormulario(modelo.getCliente(linha).id()));
         } catch (ValidacaoException e) {
-            avisar(e);
+            Telas.avisar(this, e);
             return;
         } catch (DataAccessException e) {
-            erroBanco(e);
+            Telas.erroBanco(this, e);
             return;
         }
-        modoDep = "Excluir";
-        ManipulaInterfaceDep();
-        LoadTable();
+        mudarModo(Modo.INICIAL);
+        carregarTabela();
         limpar();
-    }
+    }//GEN-LAST:event_jSalvarActionPerformed
 
     private void jTabelaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabelaMouseClicked
-        eventTable();
+        mostrarSelecionado();
     }//GEN-LAST:event_jTabelaMouseClicked
 
-
     private void jExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jExcluirActionPerformed
-        int resposta = JOptionPane.showConfirmDialog(null,
-                "Apagar TODOS os clientes do banco? Essa ação não pode ser desfeita.",
-                "Limpar tabela", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (resposta != JOptionPane.YES_OPTION) {
+        if (!Telas.confirmarLimpeza(this, "clientes")) {
             return;
         }
         try {
             service.excluirTodos();
         } catch (DataAccessException e) {
-            erroBanco(e);
+            Telas.erroBanco(this, e);
             return;
         }
-        jEdit.setEnabled(false);
-        jExcluir.setEnabled(false);
-        jCLinha.setEnabled(false);
-        Modelo.limpar();
+        Telas.habilitar(false, jEdit, jExcluir, jCLinha);
+        modelo.limpar();
         limpar();
     }//GEN-LAST:event_jExcluirActionPerformed
-
 
     private void jCLinhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCLinhaActionPerformed
         int linha = jTabela.getSelectedRow();
@@ -673,96 +563,62 @@ public final class ClienteView extends javax.swing.JFrame {
             return;
         }
         try {
-            service.excluir(Modelo.getCliente(linha).id());
+            service.excluir(modelo.getCliente(linha).id());
         } catch (DataAccessException e) {
-            erroBanco(e);
+            Telas.erroBanco(this, e);
             return;
         }
-        jExcluir.setEnabled(false);
-        jCLinha.setEnabled(false);
-        jEdit.setEnabled(false);
-        Modelo.remove(linha);
+        Telas.habilitar(false, jEdit, jExcluir, jCLinha);
+        modelo.remove(linha);
         limpar();
     }//GEN-LAST:event_jCLinhaActionPerformed
-    public void limpar() {
-        jNome.setText("");
-        jCpf.setText("");
-        jFone.setText("");
-        jIdade.setText("");
-        jCidade.setText("");
-        jCelular.setText("");
-        jEmail.setText("");
-        jCep.setText("");
-        jEstado.setText("");
-        jBairro.setText("");
-        jNumero.setText("");
-        jRua.setText("");
+
+    private void limpar() {
+        Telas.limpar(jNome, jCpf, jFone, jIdade, jCidade, jCelular, jEmail, jCep, jEstado, jBairro, jNumero, jRua);
     }
+
     private void jEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jEditActionPerformed
-        if(BackGround == Color.ORANGE){
-            jTabela.setSelectionBackground(BackGround);
-        }else if(BackGround == Color.CYAN){
-            BackGround = jTabela.getSelectionBackground();
-        }
-        modoDep = "Editar";
-        ManipulaInterfaceDep();
-        jTabela.setSelectionBackground(Color.ORANGE);
+        mudarModo(Modo.EDITAR);
+        jTabela.setSelectionBackground(Telas.COR_EDICAO);
     }//GEN-LAST:event_jEditActionPerformed
 
-
     private void jTabelaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTabelaKeyPressed
-
-
     }//GEN-LAST:event_jTabelaKeyPressed
 
-
     private void jTabelaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTabelaKeyReleased
-        eventTable();
+        mostrarSelecionado();
     }//GEN-LAST:event_jTabelaKeyReleased
 
-
     private void jTabelaMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabelaMouseReleased
-        eventTable();
+        mostrarSelecionado();
     }//GEN-LAST:event_jTabelaMouseReleased
 
-    public void eventTable(){
-
-        if(BackGround != Color.ORANGE && BackGround != Color.CYAN){
-            jTabela.setSelectionBackground(BackGround);
-        }else{
-            BackGround = jTabela.getSelectionBackground();
+    // Copia a linha selecionada da tabela para o formulário.
+    private void mostrarSelecionado() {
+        jTabela.setSelectionBackground(corSelecao);
+        int linha = jTabela.getSelectedRow();
+        if (linha < 0 || linha >= modelo.getRowCount()) {
+            return;
         }
-
-        int aux = jTabela.getSelectedRow();
-        if (aux >= 0 && aux < Modelo.getRowCount()) {
-
-            Cliente D = Modelo.getCliente(aux);
-
-
-            jNome.setText(D.nome());
-            jCpf.setText(D.cpf());
-            jFone.setText(D.fone());
-            jIdade.setText(D.idade());
-            jCidade.setText(D.cidade());
-            jCelular.setText(D.fonec());
-            jEmail.setText(D.email());
-            jCep.setText(D.cep());
-            jEstado.setText(D.estado());
-            jBairro.setText(D.bairro());
-            jNumero.setText(D.numero());
-            jRua.setText(D.rua());
-
-            if ("Masculino".equals(D.sexo())) {
-                jrMasculino.setSelected(true);
-            } else if ("Feminino".equals(D.sexo())) {
-                jrFeminino.setSelected(true);
-            }
-
-            modoDep = "Selecao";
-            ManipulaInterfaceDep();
+        Cliente c = modelo.getCliente(linha);
+        jNome.setText(c.nome());
+        jCpf.setText(c.cpf());
+        jFone.setText(c.fone());
+        jIdade.setText(c.idade());
+        jCidade.setText(c.cidade());
+        jCelular.setText(c.celular());
+        jEmail.setText(c.email());
+        jCep.setText(c.cep());
+        jEstado.setText(c.estado());
+        jBairro.setText(c.bairro());
+        jNumero.setText(c.numero());
+        jRua.setText(c.rua());
+        if ("Masculino".equals(c.sexo())) {
+            jrMasculino.setSelected(true);
+        } else if ("Feminino".equals(c.sexo())) {
+            jrFeminino.setSelected(true);
         }
-
-
+        mudarModo(Modo.SELECAO);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
