@@ -9,7 +9,6 @@ import control.Funcionario;
 import db.DataAccessException;
 import dao.FuncionarioDAO;
 import java.awt.Color;
-import java.sql.Connection;
 import javax.swing.JOptionPane;
 import tablemodel.FuncionarioTM;
 
@@ -22,7 +21,6 @@ public class FuncionarioView extends javax.swing.JFrame {
         private FuncionarioTM Modelo;
         private final FuncionarioDAO dao = new FuncionarioDAO();
         private static final String CPF_VAZIO = "   .   .   -  ";
-        Connection con;
     
         public void LoadTable(){
             try {

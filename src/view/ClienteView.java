@@ -7,7 +7,6 @@ import java.awt.Color;
 import javax.swing.JOptionPane;
 import dao.ClienteDAO;
 import db.DataAccessException;
-import java.sql.Connection;
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +34,6 @@ public final class ClienteView extends javax.swing.JFrame {
     //modoDep é uma variável que coleta Strings para ativar e desativar botões com um switch case
     String modoDep;
     //....................................................
-    Connection con;
 
     //BackGround pega o backGround da tabela
     Color BackGround = Color.CYAN;
