@@ -20,9 +20,9 @@ public class FornecedorTM extends GenericTM<Fornecedor> {
 
     public FornecedorTM(List<Fornecedor> lista) {
         super(lista, COLUNAS, List.of(
-                Fornecedor::getNome, Fornecedor::getCnpj, Fornecedor::getEmail, Fornecedor::getFone,
-                Fornecedor::getNumero, Fornecedor::getDescricao, Fornecedor::getFonec, Fornecedor::getCep,
-                Fornecedor::getBairro, Fornecedor::getEstado, Fornecedor::getCidade, Fornecedor::getRua));
+                Fornecedor::nome, Fornecedor::cnpj, Fornecedor::email, Fornecedor::fone,
+                Fornecedor::numero, Fornecedor::descricao, Fornecedor::fonec, Fornecedor::cep,
+                Fornecedor::bairro, Fornecedor::estado, Fornecedor::cidade, Fornecedor::rua));
     }
 
 

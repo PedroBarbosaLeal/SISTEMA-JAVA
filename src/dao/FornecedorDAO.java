@@ -28,16 +28,16 @@ public class FornecedorDAO extends GenericDAO<Fornecedor> {
 
 	public void inserir(Fornecedor f) {
 		executar("INSERT INTO fornecedores (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-				f.nome, f.cnpj, f.email, f.fone, f.numero, f.descricao,
-				f.fonec, f.cep, f.bairro, f.estado, f.cidade, f.rua);
+				f.nome(), f.cnpj(), f.email(), f.fone(), f.numero(), f.descricao(),
+				f.fonec(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua());
 	}
 
 
 	public void atualizar(Fornecedor f) {
 		executar("UPDATE fornecedores SET nome = ?, cnpj = ?, email = ?, fixo = ?, numero = ?, descricao = ?,"
 						+ " celular = ?, cep = ?, bairro = ?, estado = ?, cidade = ?, rua = ? WHERE id = ?",
-				f.nome, f.cnpj, f.email, f.fone, f.numero, f.descricao,
-				f.fonec, f.cep, f.bairro, f.estado, f.cidade, f.rua, f.id);
+				f.nome(), f.cnpj(), f.email(), f.fone(), f.numero(), f.descricao(),
+				f.fonec(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua(), f.id());
 	}
 
 
@@ -53,21 +53,10 @@ public class FornecedorDAO extends GenericDAO<Fornecedor> {
 
 	@Override
 	protected Fornecedor mapear(ResultSet rs) throws SQLException {
-		Fornecedor f = new Fornecedor();
-		f.id = rs.getInt("id");
-		f.nome = rs.getString("nome");
-		f.cnpj = rs.getString("cnpj");
-		f.email = rs.getString("email");
-		f.fone = rs.getString("fixo");
-		f.numero = rs.getString("numero");
-		f.descricao = rs.getString("descricao");
-		f.fonec = rs.getString("celular");
-		f.cep = rs.getString("cep");
-		f.bairro = rs.getString("bairro");
-		f.estado = rs.getString("estado");
-		f.cidade = rs.getString("cidade");
-		f.rua = rs.getString("rua");
-		return f;
+		return new Fornecedor(rs.getInt("id"), rs.getString("nome"), rs.getString("cnpj"), rs.getString("email"),
+				rs.getString("fixo"), rs.getString("numero"), rs.getString("descricao"), rs.getString("celular"),
+				rs.getString("cep"), rs.getString("bairro"), rs.getString("estado"), rs.getString("cidade"),
+				rs.getString("rua"));
 	}
 }
 

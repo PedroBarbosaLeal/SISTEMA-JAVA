@@ -25,24 +25,14 @@ class ProdutoDAOTest {
 
 
     private Produto novoProduto(String nome) {
-        Produto p = new Produto();
-        p.nome = nome;
-        p.valor_da_compra = "10.50";
-        p.valor_da_venda = "15.90";
-        p.marca = "Marca Teste";
-        p.categoria = "Categoria Teste";
-        p.descricao = "Descricao Teste";
-        p.fornecedor = "Fornecedor Teste";
-        p.prateleira = "A1";
-        p.data_da_compra = "01/02/2020";
-        p.quant = "7";
-        return p;
+        return new Produto(0, null, nome, "10.50", "Marca Teste", "15.90", "Categoria Teste", "Descricao Teste",
+                "Fornecedor Teste", "A1", "01/02/2020", "7");
     }
 
 
     private Produto buscarPorNome(String nome) {
         for (Produto p : dao.listar()) {
-            if (nome.equals(p.nome)) {
+            if (nome.equals(p.nome())) {
                 return p;
             }
         }
@@ -58,13 +48,13 @@ class ProdutoDAOTest {
         Produto lido = buscarPorNome("TESTE-Produto A");
 
 
-        assertEquals("10.50", lido.valor_da_compra);
-        assertEquals("15.90", lido.valor_da_venda);
-        assertEquals("Marca Teste", lido.marca);
-        assertEquals("01/02/2020", lido.data_da_compra);
-        assertEquals("A1", lido.prateleira);
-        assertEquals("7", lido.quant);
-        assertNotNull(lido.codigo_produto);
+        assertEquals("10.50", lido.valor_da_compra());
+        assertEquals("15.90", lido.valor_da_venda());
+        assertEquals("Marca Teste", lido.marca());
+        assertEquals("01/02/2020", lido.data_da_compra());
+        assertEquals("A1", lido.prateleira());
+        assertEquals("7", lido.quant());
+        assertNotNull(lido.codigo_produto());
     }
 
 
@@ -74,13 +64,13 @@ class ProdutoDAOTest {
         Produto p = buscarPorNome("TESTE-Produto B");
 
 
-        p.nome = "TESTE-Produto B2";
-        p.quant = "20";
-        dao.atualizar(p);
+        dao.atualizar(new Produto(p.id(), p.codigo_produto(), "TESTE-Produto B2", p.valor_da_compra(), p.marca(),
+                p.valor_da_venda(), p.categoria(), p.descricao(), p.fornecedor(), p.prateleira(),
+                p.data_da_compra(), "20"));
 
 
         assertNull(buscarPorNome("TESTE-Produto B"));
-        assertEquals("20", buscarPorNome("TESTE-Produto B2").quant);
+        assertEquals("20", buscarPorNome("TESTE-Produto B2").quant());
     }
 
 
@@ -90,7 +80,7 @@ class ProdutoDAOTest {
         dao.inserir(novoProduto("TESTE-Produto C"));
 
 
-        dao.excluir(buscarPorNome("TESTE-Produto A").id);
+        dao.excluir(buscarPorNome("TESTE-Produto A").id());
 
 
         assertNull(buscarPorNome("TESTE-Produto A"));
@@ -108,7 +98,7 @@ class ProdutoDAOTest {
 
 
         assertEquals(1, achados.size());
-        assertEquals("TESTE-Alfa", achados.get(0).nome);
+        assertEquals("TESTE-Alfa", achados.get(0).nome());
     }
 
 
@@ -129,6 +119,6 @@ class ProdutoDAOTest {
 
 
         assertEquals(antes + 1, dao.listar().size());
-        assertEquals(nome, buscarPorNome(nome).nome);
+        assertEquals(nome, buscarPorNome(nome).nome());
     }
 }

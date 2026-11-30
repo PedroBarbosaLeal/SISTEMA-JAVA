@@ -28,8 +28,8 @@ public class FuncionarioDAO extends GenericDAO<Funcionario> {
 
 	public void inserir(Funcionario f) {
 		executar("INSERT INTO funcionarios (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-				f.nome, f.cpf, f.email, f.fone, f.idade, f.salario, f.fonec, f.numero, f.data,
-				f.departamento, f.funcao, f.observacao, f.sexo);
+				f.nome(), f.cpf(), f.email(), f.fone(), f.idade(), f.salario(), f.fonec(), f.numero(), f.data(),
+				f.departamento(), f.funcao(), f.observacao(), f.sexo());
 	}
 
 
@@ -37,8 +37,8 @@ public class FuncionarioDAO extends GenericDAO<Funcionario> {
 		executar("UPDATE funcionarios SET nome = ?, cpf = ?, email = ?, fixo = ?, idade = ?, salario = ?,"
 						+ " celular = ?, numero = ?, data1 = ?, departamento = ?, funcao = ?, observacao = ?,"
 						+ " sexo = ? WHERE id = ?",
-				f.nome, f.cpf, f.email, f.fone, f.idade, f.salario, f.fonec, f.numero, f.data,
-				f.departamento, f.funcao, f.observacao, f.sexo, f.id);
+				f.nome(), f.cpf(), f.email(), f.fone(), f.idade(), f.salario(), f.fonec(), f.numero(), f.data(),
+				f.departamento(), f.funcao(), f.observacao(), f.sexo(), f.id());
 	}
 
 
@@ -54,21 +54,9 @@ public class FuncionarioDAO extends GenericDAO<Funcionario> {
 
 	@Override
 	protected Funcionario mapear(ResultSet rs) throws SQLException {
-		Funcionario f = new Funcionario();
-		f.id = rs.getInt("id");
-		f.nome = rs.getString("nome");
-		f.cpf = rs.getString("cpf");
-		f.email = rs.getString("email");
-		f.fone = rs.getString("fixo");
-		f.idade = rs.getString("idade");
-		f.salario = rs.getString("salario");
-		f.fonec = rs.getString("celular");
-		f.numero = rs.getString("numero");
-		f.data = rs.getString("data1");
-		f.departamento = rs.getString("departamento");
-		f.funcao = rs.getString("funcao");
-		f.observacao = rs.getString("observacao");
-		f.sexo = rs.getString("sexo");
-		return f;
+		return new Funcionario(rs.getInt("id"), rs.getString("nome"), rs.getString("cpf"), rs.getString("email"),
+				rs.getString("fixo"), rs.getString("idade"), rs.getString("salario"), rs.getString("celular"),
+				rs.getString("numero"), rs.getString("data1"), rs.getString("departamento"),
+				rs.getString("funcao"), rs.getString("observacao"), rs.getString("sexo"));
 	}
 }

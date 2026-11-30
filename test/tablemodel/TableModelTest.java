@@ -18,12 +18,8 @@ class TableModelTest {
 
 
     private Cliente cliente() {
-        Cliente c = new Cliente();
-        c.nome = "Cliente A";
-        c.cpf = "111.111.111-11";
-        c.idade = "30";
-        c.cidade = "Salvador";
-        return c;
+        return new Cliente(0, "Cliente A", "111.111.111-11", null, "30", "Salvador", null, null, null, null,
+                null, null, null, null);
     }
 
 
@@ -44,9 +40,8 @@ class TableModelTest {
 
     @Test
     void funcionarioMostraSalarioNaColunaCerta() {
-        Funcionario f = new Funcionario();
-        f.nome = "Funcionario A";
-        f.salario = "2500";
+        Funcionario f = new Funcionario(0, "Funcionario A", null, null, null, null, "2500", null, null, null,
+                null, null, null, null);
         List<Funcionario> lista = new ArrayList<>();
         lista.add(f);
         FuncionarioTM tm = new FuncionarioTM(lista);

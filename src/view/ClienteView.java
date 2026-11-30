@@ -5,7 +5,8 @@ import control.Cliente;
 import tablemodel.ClienteTM;
 import java.awt.Color;
 import javax.swing.JOptionPane;
-import dao.ClienteDAO;
+import service.ClienteService;
+import service.ValidacaoException;
 import db.DataAccessException;
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -23,10 +24,7 @@ public final class ClienteView extends javax.swing.JFrame {
     //..........................................
 
 
-    private final ClienteDAO dao = new ClienteDAO();
-
-
-    private static final String CPF_VAZIO = "   .   .   -  ";
+    private final ClienteService service = new ClienteService();
 
     //..................................................
 
@@ -65,7 +63,7 @@ public final class ClienteView extends javax.swing.JFrame {
     public void LoadTable(){
         //Modelo recebe a criação de tabelas
         try {
-            Modelo = new ClienteTM(dao.listar());
+            Modelo = new ClienteTM(service.listar());
         } catch (DataAccessException e) {
             erroBanco(e);
             Modelo = new ClienteTM();
@@ -167,11 +165,6 @@ public final class ClienteView extends javax.swing.JFrame {
 
 
         jNome.setToolTipText("");
-        jNome.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNomeActionPerformed(evt);
-            }
-        });
 
 
         jLabel1.setBackground(new java.awt.Color(0, 204, 255));
@@ -189,18 +182,8 @@ public final class ClienteView extends javax.swing.JFrame {
         });
 
 
-        jIdade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jIdadeActionPerformed(evt);
-            }
-        });
 
 
-        jCidade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCidadeActionPerformed(evt);
-            }
-        });
 
 
         jLabel2.setText("NOME");
@@ -241,11 +224,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCpf.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCpfActionPerformed(evt);
-            }
-        });
 
 
         try {
@@ -253,11 +231,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jFone.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFoneActionPerformed(evt);
-            }
-        });
 
 
         try {
@@ -265,11 +238,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCelular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCelularActionPerformed(evt);
-            }
-        });
 
 
         jLabel7.setText("CELULAR");
@@ -286,11 +254,6 @@ public final class ClienteView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jCep.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCepActionPerformed(evt);
-            }
-        });
 
 
         jTabela.setModel(new javax.swing.table.DefaultTableModel(
@@ -347,11 +310,6 @@ public final class ClienteView extends javax.swing.JFrame {
         jLabel10.setToolTipText("");
 
 
-        jNumero.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jNumeroActionPerformed(evt);
-            }
-        });
 
 
         jLabel11.setText("NÚMERO");
@@ -566,9 +524,6 @@ public final class ClienteView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
 
-    private void jNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNomeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNomeActionPerformed
 
 
     // Liga e desliga os componentes da tela conforme o modo atual.
@@ -589,12 +544,11 @@ public final class ClienteView extends javax.swing.JFrame {
     }
 
     private void jbCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCadastrarActionPerformed
-        Cliente c = lerFormulario();
         try {
-            if (!validar(c)) {
-                return;
-            }
-            dao.inserir(c);
+            service.cadastrar(lerFormulario(0));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -606,16 +560,8 @@ public final class ClienteView extends javax.swing.JFrame {
     }//GEN-LAST:event_jbCadastrarActionPerformed
 
 
-    private boolean validar(Cliente c) {
-        if (c.nome.isEmpty() || CPF_VAZIO.equals(c.cpf)) {
-            JOptionPane.showMessageDialog(null, "Nome ou CPF não inserido.", "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        if (dao.cpfEmUso(c.cpf, c.id)) {
-            JOptionPane.showMessageDialog(null, "O CPF já existe na lista de registros");
-            return false;
-        }
-        return true;
+    private void avisar(ValidacaoException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage(), "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
     }
 
 
@@ -624,40 +570,22 @@ public final class ClienteView extends javax.swing.JFrame {
     }
 
 
-    public Cliente lerFormulario(){
-        Cliente c = new Cliente();
-        c.nome = jNome.getText();
-        c.cpf = jCpf.getText();
-        c.fone = jFone.getText();
-        c.idade = jIdade.getText();
-        c.cidade = jCidade.getText();
-
+    public Cliente lerFormulario(int id){
+        String sexo;
         if (jrMasculino.isSelected()) {
-            c.sexo = "Masculino";
+            sexo = "Masculino";
         } else if (jrFeminino.isSelected()) {
-            c.sexo = "Feminino";
+            sexo = "Feminino";
         } else {
-            c.sexo = "NÃO INFORMADO";
+            sexo = "NÃO INFORMADO";
         }
-
-        c.fonec = jCelular.getText();
-        c.email = jEmail.getText();
-        c.cep = jCep.getText();
-        c.estado = jEstado.getText();
-        c.bairro = jBairro.getText();
-        c.numero = jNumero.getText();
-        c.rua = jRua.getText();
-        return c;
+        return new Cliente(id, jNome.getText(), jCpf.getText(), jFone.getText(), jIdade.getText(),
+                jCidade.getText(), sexo, jCelular.getText(), jEmail.getText(), jCep.getText(),
+                jEstado.getText(), jBairro.getText(), jNumero.getText(), jRua.getText());
     }
 
-    private void jIdadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jIdadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jIdadeActionPerformed
 
 
-    private void jCidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCidadeActionPerformed
 
 
     private void jbLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbLimparActionPerformed
@@ -665,29 +593,14 @@ public final class ClienteView extends javax.swing.JFrame {
     }//GEN-LAST:event_jbLimparActionPerformed
 
 
-    private void jCpfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCpfActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCpfActionPerformed
 
 
-    private void jFoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFoneActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jFoneActionPerformed
 
 
-    private void jCelularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCelularActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCelularActionPerformed
 
 
-    private void jCepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCepActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCepActionPerformed
 
 
-    private void jNumeroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNumeroActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jNumeroActionPerformed
 
 
     private void jbNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbNovoActionPerformed
@@ -713,13 +626,11 @@ public final class ClienteView extends javax.swing.JFrame {
         if (linha < 0) {
             return;
         }
-        Cliente c = lerFormulario();
-        c.id = Modelo.getCliente(linha).id;
         try {
-            if (!validar(c)) {
-                return;
-            }
-            dao.atualizar(c);
+            service.atualizar(lerFormulario(Modelo.getCliente(linha).id()));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -743,7 +654,7 @@ public final class ClienteView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluirTodos();
+            service.excluirTodos();
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -762,7 +673,7 @@ public final class ClienteView extends javax.swing.JFrame {
             return;
         }
         try {
-            dao.excluir(Modelo.getCliente(linha).id);
+            service.excluir(Modelo.getCliente(linha).id());
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -828,22 +739,22 @@ public final class ClienteView extends javax.swing.JFrame {
             Cliente D = Modelo.getCliente(aux);
 
 
-            jNome.setText(D.nome);
-            jCpf.setText(D.cpf);
-            jFone.setText(D.fone);
-            jIdade.setText(D.idade);
-            jCidade.setText(D.cidade);
-            jCelular.setText(D.fonec);
-            jEmail.setText(D.email);
-            jCep.setText(D.cep);
-            jEstado.setText(D.estado);
-            jBairro.setText(D.bairro);
-            jNumero.setText(D.numero);
-            jRua.setText(D.rua);
+            jNome.setText(D.nome());
+            jCpf.setText(D.cpf());
+            jFone.setText(D.fone());
+            jIdade.setText(D.idade());
+            jCidade.setText(D.cidade());
+            jCelular.setText(D.fonec());
+            jEmail.setText(D.email());
+            jCep.setText(D.cep());
+            jEstado.setText(D.estado());
+            jBairro.setText(D.bairro());
+            jNumero.setText(D.numero());
+            jRua.setText(D.rua());
 
-            if ("Masculino".equals(D.sexo)) {
+            if ("Masculino".equals(D.sexo())) {
                 jrMasculino.setSelected(true);
-            } else if ("Feminino".equals(D.sexo)) {
+            } else if ("Feminino".equals(D.sexo())) {
                 jrFeminino.setSelected(true);
             }
 

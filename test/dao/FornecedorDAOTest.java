@@ -27,18 +27,14 @@ class FornecedorDAOTest {
 
 
     private Fornecedor novoFornecedor(String nome, String cnpj) {
-        Fornecedor f = new Fornecedor();
-        f.nome = nome;
-        f.cnpj = cnpj;
-        f.email = "teste@teste.com";
-        f.cidade = "Salvador";
-        return f;
+        return new Fornecedor(0, nome, cnpj, "teste@teste.com", null, null, null, null, null, null, null,
+                "Salvador", null);
     }
 
 
     private Fornecedor buscarPorCnpj(String cnpj) {
         for (Fornecedor f : dao.listar()) {
-            if (cnpj.equals(f.cnpj)) {
+            if (cnpj.equals(f.cnpj())) {
                 return f;
             }
         }
@@ -54,8 +50,8 @@ class FornecedorDAOTest {
         Fornecedor lido = buscarPorCnpj("TESTE-001");
 
 
-        assertEquals("Fornecedor A", lido.nome);
-        assertEquals("Salvador", lido.cidade);
+        assertEquals("Fornecedor A", lido.nome());
+        assertEquals("Salvador", lido.cidade());
     }
 
 
@@ -65,13 +61,12 @@ class FornecedorDAOTest {
         Fornecedor f = buscarPorCnpj("TESTE-002");
 
 
-        f.cnpj = "TESTE-999";
-        f.email = "novo@teste.com";
-        dao.atualizar(f);
+        dao.atualizar(new Fornecedor(f.id(), f.nome(), "TESTE-999", "novo@teste.com", f.fone(), f.numero(),
+                f.descricao(), f.fonec(), f.cep(), f.bairro(), f.estado(), f.cidade(), f.rua()));
 
 
         assertNull(buscarPorCnpj("TESTE-002"));
-        assertEquals("novo@teste.com", buscarPorCnpj("TESTE-999").email);
+        assertEquals("novo@teste.com", buscarPorCnpj("TESTE-999").email());
     }
 
 
@@ -81,7 +76,7 @@ class FornecedorDAOTest {
         dao.inserir(novoFornecedor("Fornecedor C", "TESTE-003"));
 
 
-        dao.excluir(buscarPorCnpj("TESTE-001").id);
+        dao.excluir(buscarPorCnpj("TESTE-001").id());
 
 
         assertNull(buscarPorCnpj("TESTE-001"));
@@ -96,7 +91,7 @@ class FornecedorDAOTest {
 
 
         assertTrue(dao.cnpjEmUso("TESTE-001", 0));
-        assertFalse(dao.cnpjEmUso("TESTE-001", a.id));
+        assertFalse(dao.cnpjEmUso("TESTE-001", a.id()));
     }
 
 
@@ -110,6 +105,6 @@ class FornecedorDAOTest {
 
 
         assertEquals(antes + 1, dao.listar().size());
-        assertEquals(nome, buscarPorCnpj("TESTE-004").nome);
+        assertEquals(nome, buscarPorCnpj("TESTE-004").nome());
     }
 }

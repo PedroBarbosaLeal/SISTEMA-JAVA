@@ -20,9 +20,9 @@ public class ClienteTM extends GenericTM<Cliente> {
 
     public ClienteTM(List<Cliente> lista) {
         super(lista, COLUNAS, List.of(
-                Cliente::getNome, Cliente::getCpf, Cliente::getFone, Cliente::getIdade, Cliente::getCidade,
-                Cliente::getSexo, Cliente::getFonec, Cliente::getEmail, Cliente::getCep, Cliente::getEstado,
-                Cliente::getBairro, Cliente::getNumero, Cliente::getRua));
+                Cliente::nome, Cliente::cpf, Cliente::fone, Cliente::idade, Cliente::cidade,
+                Cliente::sexo, Cliente::fonec, Cliente::email, Cliente::cep, Cliente::estado,
+                Cliente::bairro, Cliente::numero, Cliente::rua));
     }
 
 

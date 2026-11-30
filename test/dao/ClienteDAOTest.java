@@ -27,19 +27,14 @@ class ClienteDAOTest {
 
 
     private Cliente novoCliente(String nome, String cpf) {
-        Cliente c = new Cliente();
-        c.nome = nome;
-        c.cpf = cpf;
-        c.idade = "30";
-        c.cidade = "Salvador";
-        c.email = "teste@teste.com";
-        return c;
+        return new Cliente(0, nome, cpf, null, "30", "Salvador", null, null, "teste@teste.com",
+                null, null, null, null, null);
     }
 
 
     private Cliente buscarPorCpf(String cpf) {
         for (Cliente c : dao.listar()) {
-            if (cpf.equals(c.cpf)) {
+            if (cpf.equals(c.cpf())) {
                 return c;
             }
         }
@@ -55,8 +50,8 @@ class ClienteDAOTest {
         Cliente lido = buscarPorCpf("TESTE-001");
 
 
-        assertEquals("30", lido.idade);
-        assertEquals("Salvador", lido.cidade);
+        assertEquals("30", lido.idade());
+        assertEquals("Salvador", lido.cidade());
     }
 
 
@@ -66,13 +61,12 @@ class ClienteDAOTest {
         Cliente c = buscarPorCpf("TESTE-002");
 
 
-        c.cpf = "TESTE-999";
-        c.email = "novo@teste.com";
-        dao.atualizar(c);
+        dao.atualizar(new Cliente(c.id(), c.nome(), "TESTE-999", c.fone(), c.idade(), c.cidade(), c.sexo(),
+                c.fonec(), "novo@teste.com", c.cep(), c.estado(), c.bairro(), c.numero(), c.rua()));
 
 
         assertNull(buscarPorCpf("TESTE-002"));
-        assertEquals("novo@teste.com", buscarPorCpf("TESTE-999").email);
+        assertEquals("novo@teste.com", buscarPorCpf("TESTE-999").email());
     }
 
 
@@ -82,7 +76,7 @@ class ClienteDAOTest {
         dao.inserir(novoCliente("Cliente C", "TESTE-003"));
 
 
-        dao.excluir(buscarPorCpf("TESTE-001").id);
+        dao.excluir(buscarPorCpf("TESTE-001").id());
 
 
         assertNull(buscarPorCpf("TESTE-001"));
@@ -97,7 +91,7 @@ class ClienteDAOTest {
 
 
         assertTrue(dao.cpfEmUso("TESTE-001", 0));
-        assertFalse(dao.cpfEmUso("TESTE-001", a.id));
+        assertFalse(dao.cpfEmUso("TESTE-001", a.id()));
     }
 
 
@@ -111,6 +105,6 @@ class ClienteDAOTest {
 
 
         assertEquals(antes + 1, dao.listar().size());
-        assertEquals(nome, buscarPorCpf("TESTE-004").nome);
+        assertEquals(nome, buscarPorCpf("TESTE-004").nome());
     }
 }

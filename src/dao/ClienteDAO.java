@@ -28,16 +28,16 @@ public class ClienteDAO extends GenericDAO<Cliente> {
 
 	public void inserir(Cliente c) {
 		executar("INSERT INTO cliente (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-				c.nome, c.cpf, c.fone, c.idade, c.cidade, c.sexo, c.fonec,
-				c.email, c.cep, c.estado, c.bairro, c.numero, c.rua);
+				c.nome(), c.cpf(), c.fone(), c.idade(), c.cidade(), c.sexo(), c.fonec(),
+				c.email(), c.cep(), c.estado(), c.bairro(), c.numero(), c.rua());
 	}
 
 
 	public void atualizar(Cliente c) {
 		executar("UPDATE cliente SET nome = ?, cpf = ?, fixo = ?, idade = ?, cidade = ?, sexo = ?, celular = ?,"
 						+ " email = ?, cep = ?, estado = ?, bairro = ?, numero = ?, rua = ? WHERE id = ?",
-				c.nome, c.cpf, c.fone, c.idade, c.cidade, c.sexo, c.fonec,
-				c.email, c.cep, c.estado, c.bairro, c.numero, c.rua, c.id);
+				c.nome(), c.cpf(), c.fone(), c.idade(), c.cidade(), c.sexo(), c.fonec(),
+				c.email(), c.cep(), c.estado(), c.bairro(), c.numero(), c.rua(), c.id());
 	}
 
 
@@ -53,21 +53,9 @@ public class ClienteDAO extends GenericDAO<Cliente> {
 
 	@Override
 	protected Cliente mapear(ResultSet rs) throws SQLException {
-		Cliente c = new Cliente();
-		c.id = rs.getInt("id");
-		c.nome = rs.getString("nome");
-		c.cpf = rs.getString("cpf");
-		c.fone = rs.getString("fixo");
-		c.idade = rs.getString("idade");
-		c.cidade = rs.getString("cidade");
-		c.sexo = rs.getString("sexo");
-		c.fonec = rs.getString("celular");
-		c.email = rs.getString("email");
-		c.cep = rs.getString("cep");
-		c.estado = rs.getString("estado");
-		c.bairro = rs.getString("bairro");
-		c.numero = rs.getString("numero");
-		c.rua = rs.getString("rua");
-		return c;
+		return new Cliente(rs.getInt("id"), rs.getString("nome"), rs.getString("cpf"), rs.getString("fixo"),
+				rs.getString("idade"), rs.getString("cidade"), rs.getString("sexo"), rs.getString("celular"),
+				rs.getString("email"), rs.getString("cep"), rs.getString("estado"), rs.getString("bairro"),
+				rs.getString("numero"), rs.getString("rua"));
 	}
 }

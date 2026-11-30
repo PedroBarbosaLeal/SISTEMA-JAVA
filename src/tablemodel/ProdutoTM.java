@@ -20,9 +20,9 @@ public class ProdutoTM extends GenericTM<Produto> {
 
     public ProdutoTM(List<Produto> lista) {
         super(lista, COLUNAS, List.of(
-                Produto::getNome, Produto::getMarca, Produto::getData_da_compra, Produto::getValor_da_venda,
-                Produto::getCategoria, Produto::getDescricao, Produto::getFornecedor, Produto::getPrateleira,
-                Produto::getQuant));
+                Produto::nome, Produto::marca, Produto::data_da_compra, Produto::valor_da_venda,
+                Produto::categoria, Produto::descricao, Produto::fornecedor, Produto::prateleira,
+                Produto::quant));
     }
 
 

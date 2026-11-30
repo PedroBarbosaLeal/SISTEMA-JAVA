@@ -5,7 +5,7 @@
  */
 package view;
 
-import dao.ProdutoDAO;
+import service.ProdutoService;
 
 /**
  *
@@ -18,7 +18,7 @@ public class txtView extends javax.swing.JFrame {
      */
     public txtView() {
         initComponents();
-        txt.setText(new ProdutoDAO().gerarTxt());
+        txt.setText(new ProdutoService().gerarTxt());
     }
 
     /**

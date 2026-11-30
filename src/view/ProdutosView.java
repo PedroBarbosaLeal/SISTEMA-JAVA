@@ -10,7 +10,8 @@ import javax.swing.JOptionPane;
 import control.Produto;
 import tablemodel.ProdutoTM;
 import db.DataAccessException;
-import dao.ProdutoDAO;
+import service.ProdutoService;
+import service.ValidacaoException;
 /**
  *
  * @author aluno
@@ -19,7 +20,7 @@ public class ProdutosView extends javax.swing.JFrame {
 
                 public boolean aux = true;
                 private ProdutoTM Modelo;
-                private final ProdutoDAO dao = new ProdutoDAO();
+                private final ProdutoService service = new ProdutoService();
                 private String campoPesquisa = "";
                 private String termoPesquisa = "";
             //.........................................
@@ -41,9 +42,9 @@ public class ProdutosView extends javax.swing.JFrame {
         public void LoadTable(){
             try {
                 if (aux) {
-                    Modelo = new ProdutoTM(dao.listar());
+                    Modelo = new ProdutoTM(service.listar());
                 } else {
-                    Modelo = new ProdutoTM(dao.pesquisar(campoPesquisa, termoPesquisa));
+                    Modelo = new ProdutoTM(service.pesquisar(campoPesquisa, termoPesquisa));
                 }
             } catch (DataAccessException e) {
                 erroBanco(e);
@@ -175,11 +176,6 @@ public class ProdutosView extends javax.swing.JFrame {
             }
         });
 
-        jQuantidade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jQuantidadeActionPerformed(evt);
-            }
-        });
 
         jLabel14.setText("Quantidade");
 
@@ -223,17 +219,7 @@ public class ProdutosView extends javax.swing.JFrame {
 
         jPanel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-        jCodigoProduto.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCodigoProdutoActionPerformed(evt);
-            }
-        });
 
-        jDescricao.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jDescricaoActionPerformed(evt);
-            }
-        });
 
         jLabel1.setText("NOME DO PRODUTO");
 
@@ -308,31 +294,16 @@ public class ProdutosView extends javax.swing.JFrame {
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-        jData.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jDataActionPerformed(evt);
-            }
-        });
 
         jLabel5.setText("FORNECEDOR");
 
         jLabel4.setText("VALOR DA VENDA");
 
-        jValorVenda.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jValorVendaActionPerformed(evt);
-            }
-        });
 
         jLabel10.setText("CATEGORIA");
 
         jLabel13.setText("PRATELEIRA");
 
-        jPrateleira.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jPrateleiraActionPerformed(evt);
-            }
-        });
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -506,11 +477,6 @@ public class ProdutosView extends javax.swing.JFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         escolha.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nome", "Marca", "Categoria", "Fornecedor", "Prateleira", "Descricao" }));
-        escolha.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                escolhaActionPerformed(evt);
-            }
-        });
 
         jPesquisar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/zoom.png"))); // NOI18N
         jPesquisar.setText("Pesquisar");
@@ -630,7 +596,7 @@ public class ProdutosView extends javax.swing.JFrame {
         int linha = jTabela.getSelectedRow();
         if (sen == JOptionPane.YES_OPTION && linha >= 0) {
             try {
-                dao.excluir(Modelo.getProduto(linha).id);
+                service.excluir(Modelo.getProduto(linha).id());
                 jExcluir.setEnabled(false);
                 jCLinha.setEnabled(false);
                 jEdit.setEnabled(false);
@@ -646,7 +612,7 @@ public class ProdutosView extends javax.swing.JFrame {
 
     private void jEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jEditActionPerformed
         int aux = jTabela.getSelectedRow();
-        jValorCompra.setText(Modelo.getProduto(aux).valor_da_compra);
+        jValorCompra.setText(Modelo.getProduto(aux).valor_da_compra());
         if(BackGround == Color.ORANGE){
             jTabela.setSelectionBackground(BackGround);
         }else if(BackGround == Color.CYAN){
@@ -662,14 +628,11 @@ public class ProdutosView extends javax.swing.JFrame {
     }//GEN-LAST:event_jbLimparActionPerformed
 
     private void jbCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCadastrarActionPerformed
-        Produto p = lerFormulario();
-        if (p.nome.isEmpty() || "  /  /    ".equals(p.data_da_compra)) {
-            JOptionPane.showMessageDialog(null, "Nome ou Data da compra não inserido.",
-                    "Não é possível cadastrar", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
         try {
-            dao.inserir(p);
+            service.cadastrar(lerFormulario(0));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -696,7 +659,7 @@ public class ProdutosView extends javax.swing.JFrame {
                 "Limpar tabela", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (resposta == JOptionPane.YES_OPTION) {
             try {
-                dao.excluirTodos();
+                service.excluirTodos();
                 Modelo.limpar();
                 limpar();
                 jEdit.setEnabled(false);
@@ -737,9 +700,6 @@ public class ProdutosView extends javax.swing.JFrame {
         LoadTable();
     }//GEN-LAST:event_jLoadActionPerformed
 
-    private void jQuantidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jQuantidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jQuantidadeActionPerformed
 
     private void jTabelaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTabelaKeyReleased
         eventTable();
@@ -749,9 +709,6 @@ public class ProdutosView extends javax.swing.JFrame {
         eventTable();
     }//GEN-LAST:event_jTabelaMouseReleased
 
-    private void escolhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_escolhaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_escolhaActionPerformed
 
     private void menosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menosActionPerformed
         ajustarQuantidade(-1);
@@ -761,39 +718,20 @@ public class ProdutosView extends javax.swing.JFrame {
         ajustarQuantidade(1);
     }//GEN-LAST:event_maisActionPerformed
 
-    private void jPrateleiraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPrateleiraActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jPrateleiraActionPerformed
 
-    private void jValorVendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jValorVendaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jValorVendaActionPerformed
 
-    private void jDataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDataActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jDataActionPerformed
 
-    private void jDescricaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDescricaoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jDescricaoActionPerformed
 
-    private void jCodigoProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCodigoProdutoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCodigoProdutoActionPerformed
 
-    public Produto lerFormulario() {
-        Produto p = new Produto();
-        p.nome = normalizar(jNome.getText());
-        p.valor_da_compra = normalizar(jValorCompra.getText());
-        p.marca = normalizar(jMarca.getText());
-        p.data_da_compra = jData.getText();
-        p.valor_da_venda = normalizar(jValorVenda.getText());
-        p.categoria = normalizar(jCategoria.getText());
-        p.descricao = normalizar(jDescricao.getText());
-        p.fornecedor = normalizar(jcFornecedor.getText());
-        p.prateleira = normalizar(jPrateleira.getText());
-        p.quant = normalizar(jQuantidade.getText());
-        return p;
+    public Produto lerFormulario(int id) {
+        return new Produto(id, null, normalizar(jNome.getText()), normalizar(jValorCompra.getText()),
+                normalizar(jMarca.getText()), normalizar(jValorVenda.getText()), normalizar(jCategoria.getText()),
+                normalizar(jDescricao.getText()), normalizar(jcFornecedor.getText()),
+                normalizar(jPrateleira.getText()), jData.getText(), normalizar(jQuantidade.getText()));
+    }
+
+    private void avisar(ValidacaoException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage(), "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
     }
 
     private String normalizar(String texto) {
@@ -870,15 +808,11 @@ public class ProdutosView extends javax.swing.JFrame {
         if (linha < 0) {
             return;
         }
-        Produto p = lerFormulario();
-        if (p.nome.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nome não inserido.",
-                    "Não é possível salvar", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        p.id = Modelo.getProduto(linha).id;
         try {
-            dao.atualizar(p);
+            service.atualizar(lerFormulario(Modelo.getProduto(linha).id()));
+        } catch (ValidacaoException e) {
+            avisar(e);
+            return;
         } catch (DataAccessException e) {
             erroBanco(e);
             return;
@@ -902,17 +836,17 @@ public class ProdutosView extends javax.swing.JFrame {
                 
                 Produto D = Modelo.getProduto(aux);
 
-                jNome.setText(D.nome);
-                jCodigoProduto.setText(D.codigo_produto);
-                jValorCompra.setText(D.valor_da_compra);
-                jMarca.setText(D.marca);
-                jData.setText(D.data_da_compra);
-                jValorVenda.setText(D.valor_da_venda);
-                jCategoria.setText(D.categoria);
-                jDescricao.setText(D.descricao);
-                jcFornecedor.setText(D.fornecedor);
-                jPrateleira.setText(D.prateleira);
-                jQuantidade.setText(D.quant);
+                jNome.setText(D.nome());
+                jCodigoProduto.setText(D.codigo_produto());
+                jValorCompra.setText(D.valor_da_compra());
+                jMarca.setText(D.marca());
+                jData.setText(D.data_da_compra());
+                jValorVenda.setText(D.valor_da_venda());
+                jCategoria.setText(D.categoria());
+                jDescricao.setText(D.descricao());
+                jcFornecedor.setText(D.fornecedor());
+                jPrateleira.setText(D.prateleira());
+                jQuantidade.setText(D.quant());
                 
                 modoDep = "Selecao";
                 ManipulaInterfaceDep();

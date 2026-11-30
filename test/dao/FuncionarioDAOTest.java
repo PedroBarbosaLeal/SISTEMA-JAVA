@@ -29,23 +29,14 @@ class FuncionarioDAOTest {
 
 
     private Funcionario novoFuncionario(String nome, String cpf) {
-        Funcionario f = new Funcionario();
-        f.nome = nome;
-        f.cpf = cpf;
-        f.email = "teste@teste.com";
-        f.salario = "2500";
-        f.numero = "10";
-        f.data = "01/02/2020";
-        f.departamento = "Vendas";
-        f.funcao = "Atendente";
-        f.observacao = "Observacao de teste";
-        return f;
+        return new Funcionario(0, nome, cpf, "teste@teste.com", null, null, "2500", null, "10", "01/02/2020",
+                "Vendas", "Atendente", "Observacao de teste", null);
     }
 
 
     private Funcionario buscarPorCpf(String cpf) {
         for (Funcionario f : dao.listar()) {
-            if (cpf.equals(f.cpf)) {
+            if (cpf.equals(f.cpf())) {
                 return f;
             }
         }
@@ -61,10 +52,10 @@ class FuncionarioDAOTest {
         Funcionario lido = buscarPorCpf("TESTE-001");
 
 
-        assertEquals("10", lido.numero);
-        assertEquals("Observacao de teste", lido.observacao);
-        assertEquals("2500", lido.salario);
-        assertEquals("01/02/2020", lido.data);
+        assertEquals("10", lido.numero());
+        assertEquals("Observacao de teste", lido.observacao());
+        assertEquals("2500", lido.salario());
+        assertEquals("01/02/2020", lido.data());
     }
 
 
@@ -74,13 +65,13 @@ class FuncionarioDAOTest {
         Funcionario f = buscarPorCpf("TESTE-002");
 
 
-        f.cpf = "TESTE-999";
-        f.email = "novo@teste.com";
-        dao.atualizar(f);
+        dao.atualizar(new Funcionario(f.id(), f.nome(), "TESTE-999", "novo@teste.com", f.fone(), f.idade(),
+                f.salario(), f.fonec(), f.numero(), f.data(), f.departamento(), f.funcao(), f.observacao(),
+                f.sexo()));
 
 
         assertNull(buscarPorCpf("TESTE-002"));
-        assertEquals("novo@teste.com", buscarPorCpf("TESTE-999").email);
+        assertEquals("novo@teste.com", buscarPorCpf("TESTE-999").email());
     }
 
 
@@ -90,7 +81,7 @@ class FuncionarioDAOTest {
         dao.inserir(novoFuncionario("Funcionario C", "TESTE-003"));
 
 
-        dao.excluir(buscarPorCpf("TESTE-001").id);
+        dao.excluir(buscarPorCpf("TESTE-001").id());
 
 
         assertNull(buscarPorCpf("TESTE-001"));
@@ -105,7 +96,7 @@ class FuncionarioDAOTest {
 
 
         assertTrue(dao.cpfEmUso("TESTE-001", 0));
-        assertFalse(dao.cpfEmUso("TESTE-001", a.id));
+        assertFalse(dao.cpfEmUso("TESTE-001", a.id()));
     }
 
 
@@ -129,6 +120,6 @@ class FuncionarioDAOTest {
 
 
         assertEquals(antes + 1, dao.listar().size());
-        assertEquals(nome, buscarPorCpf("TESTE-004").nome);
+        assertEquals(nome, buscarPorCpf("TESTE-004").nome());
     }
 }

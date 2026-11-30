@@ -88,9 +88,6 @@
   </Layout>
   <SubComponents>
     <Component class="javax.swing.JTextField" name="url">
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="urlActionPerformed"/>
-      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="usr">
     </Component>
@@ -164,9 +161,6 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="pg_hba.conf"/>
       </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton3ActionPerformed"/>
-      </Events>
     </Component>
   </SubComponents>
 </Form>
