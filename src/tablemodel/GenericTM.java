@@ -66,28 +66,6 @@ public class GenericTM<T> extends AbstractTableModel {
         return linhas.get(indice);
     }
 
-
-    public void adicionar(T item) {
-        linhas.add(item);
-        int ultimo = linhas.size() - 1;
-        fireTableRowsInserted(ultimo, ultimo);
-    }
-
-
-    public void addLista(List<T> itens) {
-        int antigo = linhas.size();
-        linhas.addAll(itens);
-        fireTableRowsInserted(antigo, linhas.size() - 1);
-    }
-
-
-    // Troca a linha inteira pelo novo objeto e avisa a tabela.
-    public void setValueAt(T item, int indice) {
-        linhas.set(indice, item);
-        fireTableRowsUpdated(indice, indice);
-    }
-
-
     public void remove(int indice) {
         linhas.remove(indice);
         fireTableRowsDeleted(indice, indice);
